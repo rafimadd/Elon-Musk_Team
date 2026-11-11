@@ -1,0 +1,1817 @@
+{
+  "generatedAt": "2026-11-11T05:30:00.000Z",
+  "components": [
+    {
+      "price": 9112000,
+      "power": 120,
+      "description": "Raja gaming dengan 3D V-Cache generasi kedua. FPS tertinggi di platform AM5 untuk build tanpa kompromi.",
+      "stock": 3,
+      "socket": "AM5",
+      "tdp": 120,
+      "capacity": "8C/16T",
+      "igpu": true,
+      "marketQuery": "amd ryzen 7 9800x3d",
+      "matchTokens": [
+        "9800x3d"
+      ],
+      "excludeTokens": [
+        "tray",
+        "laptop",
+        "pc",
+        "build",
+        "rakitan"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:19:45.973Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 42200000,
+          "at": "2026-11-11T06:17:46.235Z"
+        },
+        {
+          "price": 9112000,
+          "at": "2026-11-11T06:18:13.216Z"
+        },
+        {
+          "price": 9112000,
+          "at": "2026-11-11T06:19:45.973Z"
+        }
+      ],
+      "id": "cpu-r7-9800x3d",
+      "name": "AMD Ryzen 7 9800X3D",
+      "brand": "AMD",
+      "category": "CPU",
+      "priceSourceUrl": "https://www.tokopedia.com/find/amd-ryzen-7-9800x3d"
+    },
+    {
+      "price": 6236000,
+      "power": 65,
+      "description": "Delapan inti Zen 5 yang dingin dan hemat daya. Cocok untuk gaming, editing, dan multitasking berat.",
+      "stock": 6,
+      "socket": "AM5",
+      "tdp": 65,
+      "capacity": "8C/16T",
+      "igpu": true,
+      "marketQuery": "amd ryzen 7 9700x box",
+      "matchTokens": [
+        "9700x"
+      ],
+      "excludeTokens": [
+        "tray",
+        "laptop",
+        "pc",
+        "build",
+        "rakitan"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:19:47.547Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 6236000,
+          "at": "2026-11-11T06:17:46.123Z"
+        },
+        {
+          "price": 6236000,
+          "at": "2026-11-11T06:18:12.501Z"
+        },
+        {
+          "price": 6236000,
+          "at": "2026-11-11T06:19:47.547Z"
+        }
+      ],
+      "id": "cpu-r7-9700x",
+      "name": "AMD Ryzen 7 9700X",
+      "brand": "AMD",
+      "category": "CPU",
+      "priceSourceUrl": "https://www.tokopedia.com/find/amd-ryzen-7-9700x-box"
+    },
+    {
+      "price": 4250000,
+      "power": 125,
+      "description": "Prosesor Arrow Lake dengan 14 inti dan grafis terintegrasi. Butuh motherboard Z890/B860 dan pendingin yang layak.",
+      "stock": 5,
+      "socket": "LGA1851",
+      "tdp": 125,
+      "capacity": "14C/14T",
+      "igpu": true,
+      "marketQuery": "intel core ultra 5 245k box",
+      "matchTokens": [
+        "245k"
+      ],
+      "excludeTokens": [
+        "tray",
+        "laptop",
+        "pc",
+        "build",
+        "rakitan"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:19:50.250Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 4250000,
+          "at": "2026-11-11T06:17:47.688Z"
+        },
+        {
+          "price": 4250000,
+          "at": "2026-11-11T06:18:13.543Z"
+        },
+        {
+          "price": 4250000,
+          "at": "2026-11-11T06:19:50.250Z"
+        }
+      ],
+      "id": "cpu-ultra5-245k",
+      "name": "Intel Core Ultra 5 245K",
+      "brand": "Intel",
+      "category": "CPU",
+      "priceSourceUrl": "https://www.tokopedia.com/find/intel-core-ultra-5-245k-box"
+    },
+    {
+      "price": 4390000,
+      "power": 65,
+      "description": "Ryzen generasi 9000 dengan efisiensi tinggi. Pilihan seimbang untuk gaming 1440p dan produktivitas.",
+      "stock": 7,
+      "socket": "AM5",
+      "tdp": 65,
+      "capacity": "6C/12T",
+      "igpu": true,
+      "marketQuery": "amd ryzen 5 9600x box",
+      "matchTokens": [
+        "9600x"
+      ],
+      "excludeTokens": [
+        "tray",
+        "laptop",
+        "pc",
+        "build",
+        "rakitan"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:19:51.484Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 4390000,
+          "at": "2026-11-11T06:17:47.954Z"
+        },
+        {
+          "price": 4390000,
+          "at": "2026-11-11T06:18:14.457Z"
+        },
+        {
+          "price": 4390000,
+          "at": "2026-11-11T06:19:51.484Z"
+        }
+      ],
+      "id": "cpu-r5-9600x",
+      "name": "AMD Ryzen 5 9600X",
+      "brand": "AMD",
+      "category": "CPU",
+      "priceSourceUrl": "https://www.tokopedia.com/find/amd-ryzen-5-9600x-box"
+    },
+    {
+      "price": 3344000,
+      "power": 65,
+      "description": "Prosesor 10 inti yang seimbang untuk gaming 1080p dan kerja harian. Tanpa grafis terintegrasi, jadi wajib pakai kartu grafis.",
+      "stock": 9,
+      "socket": "LGA1700",
+      "tdp": 65,
+      "capacity": "10C/16T",
+      "igpu": false,
+      "marketQuery": "intel core i5 14400f box",
+      "matchTokens": [
+        "14400f"
+      ],
+      "excludeTokens": [
+        "tray",
+        "laptop",
+        "pc",
+        "build",
+        "rakitan"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:19:52.725Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 3344000,
+          "at": "2026-11-11T06:17:49.918Z"
+        },
+        {
+          "price": 3344000,
+          "at": "2026-11-11T06:18:14.883Z"
+        },
+        {
+          "price": 3344000,
+          "at": "2026-11-11T06:19:52.725Z"
+        }
+      ],
+      "id": "cpu-i5-14400f",
+      "name": "Intel Core i5-14400F",
+      "brand": "Intel",
+      "category": "CPU",
+      "priceSourceUrl": "https://www.tokopedia.com/find/intel-core-i5-14400f-box"
+    },
+    {
+      "price": 2865000,
+      "power": 65,
+      "description": "Platform AM5 termurah untuk gaming. Enam inti cepat dan efisien, tanpa grafis terintegrasi.",
+      "stock": 8,
+      "socket": "AM5",
+      "tdp": 65,
+      "capacity": "6C/12T",
+      "igpu": false,
+      "marketQuery": "amd ryzen 5 7500f box",
+      "matchTokens": [
+        "7500f"
+      ],
+      "excludeTokens": [
+        "tray",
+        "laptop",
+        "pc",
+        "build",
+        "rakitan"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:19:53.766Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 2865000,
+          "at": "2026-11-11T06:17:49.920Z"
+        },
+        {
+          "price": 2865000,
+          "at": "2026-11-11T06:18:15.891Z"
+        },
+        {
+          "price": 2865000,
+          "at": "2026-11-11T06:19:53.766Z"
+        }
+      ],
+      "id": "cpu-r5-7500f",
+      "name": "AMD Ryzen 5 7500F",
+      "brand": "AMD",
+      "category": "CPU",
+      "priceSourceUrl": "https://www.tokopedia.com/find/amd-ryzen-5-7500f-box"
+    },
+    {
+      "price": 8515000,
+      "power": 40,
+      "description": "Z890 premium untuk Core Ultra 200S: VRM kelas atas, PCIe 5.0, dan konektivitas lengkap.",
+      "stock": 3,
+      "socket": "LGA1851",
+      "ramType": "DDR5",
+      "formFactor": "ATX",
+      "marketQuery": "asus rog strix z890-a wifi",
+      "matchTokens": [
+        "z890"
+      ],
+      "excludeTokens": [
+        "pc",
+        "build",
+        "rakitan"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:19:55.197Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 8515000,
+          "at": "2026-11-11T06:17:55.156Z"
+        },
+        {
+          "price": 8515000,
+          "at": "2026-11-11T06:18:16.288Z"
+        },
+        {
+          "price": 8515000,
+          "at": "2026-11-11T06:19:30.677Z"
+        },
+        {
+          "price": 8515000,
+          "at": "2026-11-11T06:19:55.197Z"
+        }
+      ],
+      "id": "mb-z890-a",
+      "name": "ASUS ROG Strix Z890-A Gaming WIFI",
+      "brand": "ASUS",
+      "category": "MOTHERBOARD",
+      "priceSourceUrl": "https://www.tokopedia.com/find/asus-rog-strix-z890-a-wifi"
+    },
+    {
+      "price": 5430000,
+      "power": 40,
+      "description": "B850 ATX tahan lama dengan PCIe 5.0, WiFi 6E, dan VRM besar. Siap untuk Ryzen 9000X3D.",
+      "stock": 4,
+      "socket": "AM5",
+      "ramType": "DDR5",
+      "formFactor": "ATX",
+      "marketQuery": "asus tuf gaming b850-plus wifi",
+      "matchTokens": [
+        "b850",
+        "tuf"
+      ],
+      "excludeTokens": [
+        "pc",
+        "build",
+        "rakitan"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:19:56.400Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 5430000,
+          "at": "2026-11-11T06:17:55.299Z"
+        },
+        {
+          "price": 5430000,
+          "at": "2026-11-11T06:18:17.667Z"
+        },
+        {
+          "price": 5430000,
+          "at": "2026-11-11T06:19:56.400Z"
+        }
+      ],
+      "id": "mb-b850-tuf",
+      "name": "ASUS TUF Gaming B850-PLUS WIFI",
+      "brand": "ASUS",
+      "category": "MOTHERBOARD",
+      "priceSourceUrl": "https://www.tokopedia.com/find/asus-tuf-gaming-b850-plus-wifi"
+    },
+    {
+      "price": 3229000,
+      "power": 35,
+      "description": "B650 ATX dengan WiFi 6E, VRM kuat, dan ruang ekspansi lega. Cocok untuk build AM5 jangka panjang.",
+      "stock": 5,
+      "socket": "AM5",
+      "ramType": "DDR5",
+      "formFactor": "ATX",
+      "marketQuery": "msi b650 gaming plus wifi",
+      "matchTokens": [
+        "b650",
+        "gaming",
+        "plus"
+      ],
+      "excludeTokens": [
+        "pc",
+        "build",
+        "rakitan"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:19:58.133Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 3229000,
+          "at": "2026-11-11T06:19:58.133Z"
+        }
+      ],
+      "id": "mb-b650-gaming-plus",
+      "name": "MSI B650 Gaming Plus WIFI",
+      "brand": "MSI",
+      "category": "MOTHERBOARD",
+      "priceSourceUrl": "https://www.tokopedia.com/find/msi-b650-gaming-plus-wifi"
+    },
+    {
+      "price": 2390000,
+      "power": 30,
+      "description": "B650M lengkap dengan WiFi dan DDR5. Fondasi serba bisa untuk Ryzen 7000/9000 di casing compact.",
+      "stock": 6,
+      "socket": "AM5",
+      "ramType": "DDR5",
+      "formFactor": "mATX",
+      "marketQuery": "asus prime b650m-a wifi",
+      "matchTokens": [
+        "b650m",
+        "wifi"
+      ],
+      "excludeTokens": [
+        "pc",
+        "build",
+        "rakitan"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:00.681Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 2390000,
+          "at": "2026-11-11T06:18:19.461Z"
+        },
+        {
+          "price": 2390000,
+          "at": "2026-11-11T06:20:00.681Z"
+        }
+      ],
+      "id": "mb-b650m-a",
+      "name": "ASUS Prime B650M-A WIFI",
+      "brand": "ASUS",
+      "category": "MOTHERBOARD",
+      "priceSourceUrl": "https://www.tokopedia.com/find/asus-prime-b650m-a-wifi"
+    },
+    {
+      "price": 2988000,
+      "power": 30,
+      "description": "B760M dengan WiFi 6, DDR5, dan VRM yang cukup untuk Core i5/i7. Pilihan aman untuk build modern.",
+      "stock": 7,
+      "socket": "LGA1700",
+      "ramType": "DDR5",
+      "formFactor": "mATX",
+      "marketQuery": "msi pro b760m-a wifi ddr5",
+      "matchTokens": [
+        "b760m",
+        "wifi"
+      ],
+      "excludeTokens": [
+        "ddr4",
+        "pc",
+        "build",
+        "rakitan"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:01.822Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 2988000,
+          "at": "2026-11-11T06:18:21.587Z"
+        },
+        {
+          "price": 2988000,
+          "at": "2026-11-11T06:20:01.822Z"
+        }
+      ],
+      "id": "mb-b760m-a",
+      "name": "MSI PRO B760M-A WIFI DDR5",
+      "brand": "MSI",
+      "category": "MOTHERBOARD",
+      "priceSourceUrl": "https://www.tokopedia.com/find/msi-pro-b760m-a-wifi-ddr5"
+    },
+    {
+      "price": 1905000,
+      "power": 30,
+      "description": "Motherboard mATX hemat biaya untuk Intel 12-14 gen. Memakai DDR4 agar build lebih ramah kantong.",
+      "stock": 8,
+      "socket": "LGA1700",
+      "ramType": "DDR4",
+      "formFactor": "mATX",
+      "marketQuery": "asus prime b760m-k d4",
+      "matchTokens": [
+        "b760m",
+        "d4"
+      ],
+      "excludeTokens": [
+        "ddr5",
+        "pc",
+        "build",
+        "rakitan"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:03.001Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 1905000,
+          "at": "2026-11-11T06:18:23.499Z"
+        },
+        {
+          "price": 1905000,
+          "at": "2026-11-11T06:20:03.001Z"
+        }
+      ],
+      "id": "mb-b760m-k-d4",
+      "name": "ASUS Prime B760M-K D4",
+      "brand": "ASUS",
+      "category": "MOTHERBOARD",
+      "priceSourceUrl": "https://www.tokopedia.com/find/asus-prime-b760m-k-d4"
+    },
+    {
+      "price": 28568000,
+      "power": 10,
+      "description": "Kapasitas 64GB untuk workstation, rendering, dan VM. Heatspreader titanium dengan build premium.",
+      "stock": 3,
+      "ramType": "DDR5",
+      "capacity": "64 GB (2x32)",
+      "marketQuery": "corsair dominator titanium 64gb ddr5 6000",
+      "matchTokens": [
+        "64gb",
+        "ddr5"
+      ],
+      "excludeTokens": [
+        "sodimm",
+        "laptop"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:04.212Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 28568000,
+          "at": "2026-11-11T06:18:24.481Z"
+        },
+        {
+          "price": 28568000,
+          "at": "2026-11-11T06:19:33.116Z"
+        },
+        {
+          "price": 28568000,
+          "at": "2026-11-11T06:20:04.212Z"
+        }
+      ],
+      "id": "ram-ddr5-64",
+      "name": "Corsair Dominator Titanium 64GB DDR5-6000",
+      "brand": "Corsair",
+      "category": "RAM",
+      "priceSourceUrl": "https://www.tokopedia.com/find/corsair-dominator-titanium-64gb-ddr5-6000"
+    },
+    {
+      "price": 16644400,
+      "power": 8,
+      "description": "DDR5 32GB CL30 dengan timing ketat dan RGB. Dibuat untuk Ryzen AM5 dan overclocking ringan.",
+      "stock": 4,
+      "ramType": "DDR5",
+      "capacity": "32 GB (2x16)",
+      "marketQuery": "gskill trident z5 neo 32gb 6000",
+      "matchTokens": [
+        "trident",
+        "32gb"
+      ],
+      "excludeTokens": [
+        "sodimm",
+        "laptop",
+        "64gb",
+        "2x32gb"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:05.028Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 30000000,
+          "at": "2026-11-11T06:19:33.482Z"
+        },
+        {
+          "price": 16644400,
+          "at": "2026-11-11T06:20:05.028Z"
+        }
+      ],
+      "id": "ram-ddr5-32-trident",
+      "name": "G.Skill Trident Z5 Neo 32GB DDR5-6000 CL30",
+      "brand": "G.Skill",
+      "category": "RAM",
+      "priceSourceUrl": "https://www.tokopedia.com/find/gskill-trident-z5-neo-32gb-6000"
+    },
+    {
+      "price": 9350000,
+      "power": 8,
+      "description": "Kit DDR5 32GB 6000MT/s dengan RGB. Ideal untuk gaming berat, editing, dan multitasking.",
+      "stock": 6,
+      "ramType": "DDR5",
+      "capacity": "32 GB (2x16)",
+      "marketQuery": "t-force delta 32gb ddr5 6000",
+      "matchTokens": [
+        "32gb",
+        "ddr5"
+      ],
+      "excludeTokens": [
+        "sodimm",
+        "laptop",
+        "64gb"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:06.226Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 9350000,
+          "at": "2026-11-11T06:18:25.293Z"
+        },
+        {
+          "price": 9350000,
+          "at": "2026-11-11T06:19:34.040Z"
+        },
+        {
+          "price": 9350000,
+          "at": "2026-11-11T06:20:06.226Z"
+        }
+      ],
+      "id": "ram-ddr5-32-tforce",
+      "name": "T-Force Delta 32GB DDR5-6000",
+      "brand": "TeamGroup",
+      "category": "RAM",
+      "priceSourceUrl": "https://www.tokopedia.com/find/t-force-delta-32gb-ddr5-6000"
+    },
+    {
+      "price": 7264000,
+      "power": 8,
+      "description": "DDR5 32GB 6000MT/s dengan profil EXPO/XMP. Pilihan tanpa RGB untuk build bersih.",
+      "stock": 7,
+      "ramType": "DDR5",
+      "capacity": "32 GB (2x16)",
+      "marketQuery": "kingston fury beast 32gb ddr5 6000",
+      "matchTokens": [
+        "32gb",
+        "ddr5",
+        "6000"
+      ],
+      "excludeTokens": [
+        "sodimm",
+        "laptop",
+        "64gb",
+        "2x32gb"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:07.485Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 7264000,
+          "at": "2026-11-11T06:18:25.303Z"
+        },
+        {
+          "price": 7264000,
+          "at": "2026-11-11T06:19:34.459Z"
+        },
+        {
+          "price": 7264000,
+          "at": "2026-11-11T06:20:07.485Z"
+        }
+      ],
+      "id": "ram-ddr5-32-fury",
+      "name": "Kingston Fury Beast 32GB DDR5-6000",
+      "brand": "Kingston",
+      "category": "RAM",
+      "priceSourceUrl": "https://www.tokopedia.com/find/kingston-fury-beast-32gb-ddr5-6000"
+    },
+    {
+      "price": 4258800,
+      "power": 6,
+      "description": "DDR5 16GB dual channel untuk build AM5/LGA1700 modern. Cukup untuk gaming dan kerja sehari-hari.",
+      "stock": 8,
+      "ramType": "DDR5",
+      "capacity": "16 GB (2x8)",
+      "marketQuery": "corsair vengeance 16gb ddr5 5600",
+      "matchTokens": [
+        "16gb",
+        "ddr5"
+      ],
+      "excludeTokens": [
+        "sodimm",
+        "laptop",
+        "32gb"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:08.226Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 4258800,
+          "at": "2026-11-11T06:18:26.646Z"
+        },
+        {
+          "price": 4258800,
+          "at": "2026-11-11T06:19:35.595Z"
+        },
+        {
+          "price": 4258800,
+          "at": "2026-11-11T06:20:08.226Z"
+        }
+      ],
+      "id": "ram-ddr5-16",
+      "name": "Corsair Vengeance 16GB DDR5-5600",
+      "brand": "Corsair",
+      "category": "RAM",
+      "priceSourceUrl": "https://www.tokopedia.com/find/corsair-vengeance-16gb-ddr5-5600"
+    },
+    {
+      "price": 2750000,
+      "power": 5,
+      "description": "Kit DDR4 16GB dengan heatsink rendah. Pilihan hemat untuk platform Intel LGA1700 versi DDR4.",
+      "stock": 10,
+      "ramType": "DDR4",
+      "capacity": "16 GB (2x8)",
+      "marketQuery": "kingston fury beast 16gb ddr4 3200",
+      "matchTokens": [
+        "16gb",
+        "ddr4"
+      ],
+      "excludeTokens": [
+        "sodimm",
+        "laptop",
+        "32gb"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:09.082Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 2750000,
+          "at": "2026-11-11T06:18:27.568Z"
+        },
+        {
+          "price": 2750000,
+          "at": "2026-11-11T06:19:35.389Z"
+        },
+        {
+          "price": 2750000,
+          "at": "2026-11-11T06:20:09.082Z"
+        }
+      ],
+      "id": "ram-ddr4-16",
+      "name": "Kingston Fury Beast 16GB DDR4-3200",
+      "brand": "Kingston",
+      "category": "RAM",
+      "priceSourceUrl": "https://www.tokopedia.com/find/kingston-fury-beast-16gb-ddr4-3200"
+    },
+    {
+      "price": 46000000,
+      "power": 360,
+      "description": "GPU flagship Blackwell untuk 4K, ray tracing berat, dan rendering. Butuh casing lega dan PSU besar.",
+      "stock": 2,
+      "gpuLength": 330,
+      "capacity": "16 GB GDDR7",
+      "marketQuery": "nvidia rtx 5080 16gb",
+      "matchTokens": [
+        "5080"
+      ],
+      "excludeTokens": [
+        "laptop",
+        "pc",
+        "rakitan",
+        "bekas",
+        "build"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:10.793Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 46000000,
+          "at": "2026-11-11T06:18:29.743Z"
+        },
+        {
+          "price": 46000000,
+          "at": "2026-11-11T06:20:10.793Z"
+        }
+      ],
+      "id": "gpu-rtx5080",
+      "name": "NVIDIA GeForce RTX 5080 16GB",
+      "brand": "NVIDIA",
+      "category": "GPU",
+      "priceSourceUrl": "https://www.tokopedia.com/find/nvidia-rtx-5080-16gb"
+    },
+    {
+      "price": 15815000,
+      "power": 180,
+      "description": "RTX 5060 Ti dengan VRAM 16GB dan DLSS 4. Nyaman untuk 1440p high settings dan AI lokal.",
+      "stock": 4,
+      "gpuLength": 245,
+      "capacity": "16 GB GDDR7",
+      "marketQuery": "nvidia rtx 5060 ti 16gb",
+      "matchTokens": [
+        "5060",
+        "ti",
+        "16gb"
+      ],
+      "excludeTokens": [
+        "laptop",
+        "pc",
+        "rakitan",
+        "8gb",
+        "build"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:11.933Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 15815000,
+          "at": "2026-11-11T06:18:29.732Z"
+        },
+        {
+          "price": 15815000,
+          "at": "2026-11-11T06:20:11.933Z"
+        }
+      ],
+      "id": "gpu-rtx5060ti",
+      "name": "NVIDIA GeForce RTX 5060 Ti 16GB",
+      "brand": "NVIDIA",
+      "category": "GPU",
+      "priceSourceUrl": "https://www.tokopedia.com/find/nvidia-rtx-5060-ti-16gb"
+    },
+    {
+      "price": 11440000,
+      "power": 160,
+      "description": "VRAM 16GB untuk 1440p tanpa kompromi tekstur. Sweet spot untuk gaming modern dan content creation.",
+      "stock": 5,
+      "gpuLength": 267,
+      "capacity": "16 GB GDDR6",
+      "marketQuery": "amd radeon rx 9060 xt 16gb",
+      "matchTokens": [
+        "9060",
+        "16gb"
+      ],
+      "excludeTokens": [
+        "laptop",
+        "pc",
+        "rakitan",
+        "build"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:13.334Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 11440000,
+          "at": "2026-11-11T06:18:30.818Z"
+        },
+        {
+          "price": 11440000,
+          "at": "2026-11-11T06:20:13.334Z"
+        }
+      ],
+      "id": "gpu-rx9060xt-16",
+      "name": "AMD Radeon RX 9060 XT 16GB",
+      "brand": "AMD",
+      "category": "GPU",
+      "priceSourceUrl": "https://www.tokopedia.com/find/amd-radeon-rx-9060-xt-16gb"
+    },
+    {
+      "price": 9440000,
+      "power": 145,
+      "description": "Kartu grafis 1080p dengan DLSS 4 Multi Frame Generation. Efisien dan mudah dipasang di casing kecil.",
+      "stock": 8,
+      "gpuLength": 240,
+      "capacity": "8 GB GDDR7",
+      "marketQuery": "nvidia rtx 5060 8gb",
+      "matchTokens": [
+        "5060",
+        "8gb"
+      ],
+      "excludeTokens": [
+        "ti",
+        "laptop",
+        "pc",
+        "rakitan",
+        "build"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:14.705Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 9440000,
+          "at": "2026-11-11T06:18:31.357Z"
+        },
+        {
+          "price": 9440000,
+          "at": "2026-11-11T06:20:14.705Z"
+        }
+      ],
+      "id": "gpu-rtx5060",
+      "name": "NVIDIA GeForce RTX 5060 8GB",
+      "brand": "NVIDIA",
+      "category": "GPU",
+      "priceSourceUrl": "https://www.tokopedia.com/find/nvidia-rtx-5060-8gb"
+    },
+    {
+      "price": 9849000,
+      "power": 150,
+      "description": "RDNA 4 dengan FSR 4 dan ray tracing yang jauh lebih baik. Pilihan value untuk 1080p high refresh.",
+      "stock": 6,
+      "gpuLength": 230,
+      "capacity": "8 GB GDDR6",
+      "marketQuery": "amd radeon rx 9060 xt 8gb",
+      "matchTokens": [
+        "9060",
+        "8gb"
+      ],
+      "excludeTokens": [
+        "16gb",
+        "laptop",
+        "pc",
+        "rakitan",
+        "build"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:16.729Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 9849000,
+          "at": "2026-11-11T06:18:32.264Z"
+        },
+        {
+          "price": 9849000,
+          "at": "2026-11-11T06:20:16.729Z"
+        }
+      ],
+      "id": "gpu-rx9060xt-8",
+      "name": "AMD Radeon RX 9060 XT 8GB",
+      "brand": "AMD",
+      "category": "GPU",
+      "priceSourceUrl": "https://www.tokopedia.com/find/amd-radeon-rx-9060-xt-8gb"
+    },
+    {
+      "price": 8700000,
+      "power": 145,
+      "description": "GPU entry-level Blackwell dengan DLSS 4. Pas untuk gaming 1080p esports dan media center.",
+      "stock": 7,
+      "gpuLength": 240,
+      "capacity": "8 GB GDDR7",
+      "marketQuery": "nvidia rtx 5050 8gb",
+      "matchTokens": [
+        "5050"
+      ],
+      "excludeTokens": [
+        "laptop",
+        "pc",
+        "rakitan",
+        "bekas",
+        "build"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:18.160Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 8700000,
+          "at": "2026-11-11T06:18:33.724Z"
+        },
+        {
+          "price": 8700000,
+          "at": "2026-11-11T06:20:18.160Z"
+        }
+      ],
+      "id": "gpu-rtx5050",
+      "name": "NVIDIA GeForce RTX 5050 8GB",
+      "brand": "NVIDIA",
+      "category": "GPU",
+      "priceSourceUrl": "https://www.tokopedia.com/find/nvidia-rtx-5050-8gb"
+    },
+    {
+      "price": 11650000,
+      "power": 8,
+      "description": "SSD flagship dengan kecepatan hingga 7.450 MB/s. Untuk workstation dan gaming tanpa loading.",
+      "stock": 4,
+      "capacity": "2 TB NVMe Gen4",
+      "marketQuery": "samsung 990 pro 2tb",
+      "matchTokens": [
+        "990",
+        "pro",
+        "2tb"
+      ],
+      "excludeTokens": [
+        "1tb",
+        "4tb",
+        "heatsink"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:22.545Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 11650000,
+          "at": "2026-11-11T06:18:33.800Z"
+        },
+        {
+          "price": 11650000,
+          "at": "2026-11-11T06:20:22.545Z"
+        }
+      ],
+      "id": "storage-990pro",
+      "name": "Samsung 990 Pro 2TB",
+      "brand": "Samsung",
+      "category": "STORAGE",
+      "priceSourceUrl": "https://www.tokopedia.com/find/samsung-990-pro-2tb"
+    },
+    {
+      "price": 7955000,
+      "power": 8,
+      "description": "NVMe Gen4 kelas enthusiast dengan heatsink opsional. Cocok untuk library game besar dan editing 4K.",
+      "stock": 5,
+      "capacity": "2 TB NVMe Gen4",
+      "marketQuery": "wd black sn850x 2tb",
+      "matchTokens": [
+        "sn850x",
+        "2tb"
+      ],
+      "excludeTokens": [
+        "1tb",
+        "4tb"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:24.613Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 7955000,
+          "at": "2026-11-11T06:18:37.081Z"
+        },
+        {
+          "price": 7955000,
+          "at": "2026-11-11T06:20:24.613Z"
+        }
+      ],
+      "id": "storage-sn850x",
+      "name": "WD Black SN850X 2TB",
+      "brand": "Western Digital",
+      "category": "STORAGE",
+      "priceSourceUrl": "https://www.tokopedia.com/find/wd-black-sn850x-2tb"
+    },
+    {
+      "price": 3723000,
+      "power": 5,
+      "description": "SSD NVMe Gen3 yang andal untuk OS dan game. Performa stabil dengan harga menengah.",
+      "stock": 10,
+      "capacity": "1 TB NVMe Gen3",
+      "marketQuery": "samsung 980 1tb nvme",
+      "matchTokens": [
+        "980",
+        "1tb"
+      ],
+      "excludeTokens": [
+        "pro",
+        "2tb",
+        "500gb"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:26.612Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 3723000,
+          "at": "2026-11-11T06:18:37.811Z"
+        },
+        {
+          "price": 3723000,
+          "at": "2026-11-11T06:20:26.612Z"
+        }
+      ],
+      "id": "storage-980",
+      "name": "Samsung 980 1TB NVMe",
+      "brand": "Samsung",
+      "category": "STORAGE",
+      "priceSourceUrl": "https://www.tokopedia.com/find/samsung-980-1tb-nvme"
+    },
+    {
+      "price": 2750012,
+      "power": 6,
+      "description": "NVMe Gen4 1TB dengan harga bersahabat. Load game dan transfer file jauh lebih cepat dari SATA.",
+      "stock": 9,
+      "capacity": "1 TB NVMe Gen4",
+      "marketQuery": "crucial p3 plus 1tb",
+      "matchTokens": [
+        "p3",
+        "1tb"
+      ],
+      "excludeTokens": [
+        "2tb",
+        "4tb",
+        "500gb"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:27.549Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 2750012,
+          "at": "2026-11-11T06:18:38.234Z"
+        },
+        {
+          "price": 2750012,
+          "at": "2026-11-11T06:20:27.549Z"
+        }
+      ],
+      "id": "storage-p3plus",
+      "name": "Crucial P3 Plus 1TB NVMe",
+      "brand": "Crucial",
+      "category": "STORAGE",
+      "priceSourceUrl": "https://www.tokopedia.com/find/crucial-p3-plus-1tb"
+    },
+    {
+      "price": 2880000,
+      "power": 8,
+      "description": "Penyimpanan magnetik 2TB untuk arsip, foto, dan file besar. Bukan untuk boot drive.",
+      "stock": 11,
+      "capacity": "2 TB HDD 7200rpm",
+      "marketQuery": "seagate barracuda 2tb",
+      "matchTokens": [
+        "barracuda",
+        "2tb"
+      ],
+      "excludeTokens": [
+        "4tb",
+        "8tb",
+        "laptop"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:28.565Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 2880000,
+          "at": "2026-11-11T06:18:38.948Z"
+        },
+        {
+          "price": 2880000,
+          "at": "2026-11-11T06:20:28.565Z"
+        }
+      ],
+      "id": "storage-barracuda",
+      "name": "Seagate Barracuda 2TB HDD",
+      "brand": "Seagate",
+      "category": "STORAGE",
+      "priceSourceUrl": "https://www.tokopedia.com/find/seagate-barracuda-2tb"
+    },
+    {
+      "price": 1950000,
+      "power": 3,
+      "description": "SSD SATA ekonomis untuk sistem operasi ringan, PC kantor, atau penyimpanan tambahan.",
+      "stock": 12,
+      "capacity": "480 GB SATA",
+      "marketQuery": "kingston a400 480gb",
+      "matchTokens": [
+        "a400",
+        "480gb"
+      ],
+      "excludeTokens": [
+        "240gb",
+        "960gb"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:36.771Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 1950000,
+          "at": "2026-11-11T06:18:43.035Z"
+        },
+        {
+          "price": 1950000,
+          "at": "2026-11-11T06:20:36.771Z"
+        }
+      ],
+      "id": "storage-a400",
+      "name": "Kingston A400 480GB SATA",
+      "brand": "Kingston",
+      "category": "STORAGE",
+      "priceSourceUrl": "https://www.tokopedia.com/find/kingston-a400-480gb"
+    },
+    {
+      "price": 3249000,
+      "power": 0,
+      "description": "1200W Platinum dengan desain konektor menyamping. Pilihan ekstrem untuk RTX 5080/5090.",
+      "stock": 2,
+      "wattage": 1200,
+      "efficiency": "80+ Platinum",
+      "marketQuery": "lian li edge 1200w",
+      "matchTokens": [
+        "edge",
+        "1200w"
+      ],
+      "excludeTokens": [
+        "pc",
+        "rakitan",
+        "build"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:38.997Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 3249000,
+          "at": "2026-11-11T06:18:43.059Z"
+        },
+        {
+          "price": 3249000,
+          "at": "2026-11-11T06:20:38.997Z"
+        }
+      ],
+      "id": "psu-edge1200",
+      "name": "Lian Li Edge 1200W 80+ Platinum",
+      "brand": "Lian Li",
+      "category": "PSU",
+      "priceSourceUrl": "https://www.tokopedia.com/find/lian-li-edge-1200w"
+    },
+    {
+      "price": 2802500,
+      "power": 0,
+      "description": "1000W modular yang senyap dengan kabel 12V-2x6. Untuk GPU high-end dan headroom besar.",
+      "stock": 3,
+      "wattage": 1000,
+      "efficiency": "80+ Gold",
+      "marketQuery": "be quiet pure power 12 m 1000w",
+      "matchTokens": [
+        "pure",
+        "1000w"
+      ],
+      "excludeTokens": [
+        "pc",
+        "rakitan",
+        "build"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:39.993Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 2802500,
+          "at": "2026-11-11T06:18:43.981Z"
+        },
+        {
+          "price": 2802500,
+          "at": "2026-11-11T06:20:39.993Z"
+        }
+      ],
+      "id": "psu-pure1000",
+      "name": "be quiet! Pure Power 12 M 1000W 80+ Gold",
+      "brand": "be quiet!",
+      "category": "PSU",
+      "priceSourceUrl": "https://www.tokopedia.com/find/be-quiet-pure-power-12-m-1000w"
+    },
+    {
+      "price": 2563000,
+      "power": 0,
+      "description": "850W premium dengan komponen Jepang dan garansi panjang. Fondasi aman untuk build flagship.",
+      "stock": 5,
+      "wattage": 850,
+      "efficiency": "80+ Gold",
+      "marketQuery": "seasonic focus gx-850 850w",
+      "matchTokens": [
+        "gx-850"
+      ],
+      "excludeTokens": [
+        "pc",
+        "rakitan",
+        "build"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:41.420Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 2563000,
+          "at": "2026-11-11T06:18:43.984Z"
+        },
+        {
+          "price": 2563000,
+          "at": "2026-11-11T06:20:41.420Z"
+        }
+      ],
+      "id": "psu-gx850",
+      "name": "Seasonic Focus GX-850 850W 80+ Gold",
+      "brand": "Seasonic",
+      "category": "PSU",
+      "priceSourceUrl": "https://www.tokopedia.com/find/seasonic-focus-gx-850-850w"
+    },
+    {
+      "price": 1949000,
+      "power": 0,
+      "description": "750W fully modular, 80+ Gold, dan mode fan senyap. Siap untuk GPU kelas menengah-atas.",
+      "stock": 6,
+      "wattage": 750,
+      "efficiency": "80+ Gold",
+      "marketQuery": "corsair rm750e 750w",
+      "matchTokens": [
+        "rm750e"
+      ],
+      "excludeTokens": [
+        "pc",
+        "rakitan",
+        "build"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:42.691Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 1949000,
+          "at": "2026-11-11T06:18:45.396Z"
+        },
+        {
+          "price": 1949000,
+          "at": "2026-11-11T06:20:42.691Z"
+        }
+      ],
+      "id": "psu-rm750e",
+      "name": "Corsair RM750e 750W 80+ Gold",
+      "brand": "Corsair",
+      "category": "PSU",
+      "priceSourceUrl": "https://www.tokopedia.com/find/corsair-rm750e-750w"
+    },
+    {
+      "price": 899000,
+      "power": 0,
+      "description": "650W dengan proteksi dasar dan kabel lengkap. Titik aman untuk sebagian besar build 1080p.",
+      "stock": 8,
+      "wattage": 650,
+      "efficiency": "80+ Bronze",
+      "marketQuery": "msi mag a650bn 650w",
+      "matchTokens": [
+        "a650bn"
+      ],
+      "excludeTokens": [
+        "pc",
+        "rakitan",
+        "build"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:45.052Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 899000,
+          "at": "2026-11-11T06:18:45.046Z"
+        },
+        {
+          "price": 899000,
+          "at": "2026-11-11T06:20:45.052Z"
+        }
+      ],
+      "id": "psu-a650bn",
+      "name": "MSI MAG A650BN 650W 80+ Bronze",
+      "brand": "MSI",
+      "category": "PSU",
+      "priceSourceUrl": "https://www.tokopedia.com/find/msi-mag-a650bn-650w"
+    },
+    {
+      "price": 899600,
+      "power": 0,
+      "description": "PSU 550W bersertifikat Bronze untuk build hemat daya dengan GPU kelas menengah.",
+      "stock": 9,
+      "wattage": 550,
+      "efficiency": "80+ Bronze",
+      "marketQuery": "corsair cv550 550w",
+      "matchTokens": [
+        "cv550"
+      ],
+      "excludeTokens": [
+        "pc",
+        "rakitan",
+        "build"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:45.964Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 899600,
+          "at": "2026-11-11T06:18:46.134Z"
+        },
+        {
+          "price": 899600,
+          "at": "2026-11-11T06:20:45.964Z"
+        }
+      ],
+      "id": "psu-cv550",
+      "name": "Corsair CV550 550W 80+ Bronze",
+      "brand": "Corsair",
+      "category": "PSU",
+      "priceSourceUrl": "https://www.tokopedia.com/find/corsair-cv550-550w"
+    },
+    {
+      "price": 3257210,
+      "power": 5,
+      "description": "Dual-chamber panorama dengan kaca di dua sisi. Panggung sempurna untuk build show-off.",
+      "stock": 3,
+      "supportedFormFactors": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuLength": 400,
+      "marketQuery": "corsair 6500x",
+      "matchTokens": [
+        "6500x"
+      ],
+      "excludeTokens": [
+        "fan",
+        "pc",
+        "build",
+        "rakitan"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:47.324Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 3257210,
+          "at": "2026-11-11T06:18:46.663Z"
+        },
+        {
+          "price": 3257210,
+          "at": "2026-11-11T06:20:47.324Z"
+        }
+      ],
+      "id": "case-6500x",
+      "name": "Corsair 6500X",
+      "brand": "Corsair",
+      "category": "CASE",
+      "priceSourceUrl": "https://www.tokopedia.com/find/corsair-6500x"
+    },
+    {
+      "price": 2655000,
+      "power": 5,
+      "description": "Casing dengan panel kayu walnut dan airflow serius. Tampil beda tanpa mengorbankan performa.",
+      "stock": 4,
+      "supportedFormFactors": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuLength": 355,
+      "marketQuery": "fractal design north",
+      "matchTokens": [
+        "north"
+      ],
+      "excludeTokens": [
+        "fan",
+        "pc",
+        "xl",
+        "build",
+        "rakitan"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:48.691Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 2655000,
+          "at": "2026-11-11T06:18:47.881Z"
+        },
+        {
+          "price": 2655000,
+          "at": "2026-11-11T06:20:48.691Z"
+        }
+      ],
+      "id": "case-north",
+      "name": "Fractal Design North",
+      "brand": "Fractal Design",
+      "category": "CASE",
+      "priceSourceUrl": "https://www.tokopedia.com/find/fractal-design-north"
+    },
+    {
+      "price": 1674508,
+      "power": 5,
+      "description": "Dua fan 160mm di depan dan airflow luar biasa. Salah satu casing terbaik di kelas harga.",
+      "stock": 5,
+      "supportedFormFactors": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuLength": 392,
+      "marketQuery": "lian li lancool 216",
+      "matchTokens": [
+        "lancool",
+        "216"
+      ],
+      "excludeTokens": [
+        "fan",
+        "pc",
+        "build",
+        "rakitan"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:49.703Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 1674508,
+          "at": "2026-11-11T06:18:47.888Z"
+        },
+        {
+          "price": 1674508,
+          "at": "2026-11-11T06:20:49.703Z"
+        }
+      ],
+      "id": "case-lancool216",
+      "name": "Lian Li Lancool 216",
+      "brand": "Lian Li",
+      "category": "CASE",
+      "priceSourceUrl": "https://www.tokopedia.com/find/lian-li-lancool-216"
+    },
+    {
+      "price": 1400000,
+      "power": 5,
+      "description": "Front mesh dengan tiga fan ARGB. Ruang lega untuk GPU panjang dan radiator 360mm.",
+      "stock": 5,
+      "supportedFormFactors": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuLength": 410,
+      "marketQuery": "cooler master td500 mesh",
+      "matchTokens": [
+        "td500"
+      ],
+      "excludeTokens": [
+        "fan",
+        "pc",
+        "build",
+        "rakitan"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:50.698Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 1400000,
+          "at": "2026-11-11T06:18:50.147Z"
+        },
+        {
+          "price": 1400000,
+          "at": "2026-11-11T06:20:50.698Z"
+        }
+      ],
+      "id": "case-td500",
+      "name": "Cooler Master TD500 Mesh",
+      "brand": "Cooler Master",
+      "category": "CASE",
+      "priceSourceUrl": "https://www.tokopedia.com/find/cooler-master-td500-mesh"
+    },
+    {
+      "price": 1541540,
+      "power": 5,
+      "description": "Mid-tower dengan airflow fokus bawah dan desain bersih khas NZXT. Mendukung GPU panjang.",
+      "stock": 6,
+      "supportedFormFactors": [
+        "ATX",
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuLength": 365,
+      "marketQuery": "nzxt h5 flow",
+      "matchTokens": [
+        "h5",
+        "flow"
+      ],
+      "excludeTokens": [
+        "fan",
+        "pc",
+        "build",
+        "rakitan"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:51.756Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 1541540,
+          "at": "2026-11-11T06:18:50.143Z"
+        },
+        {
+          "price": 1541540,
+          "at": "2026-11-11T06:20:51.756Z"
+        }
+      ],
+      "id": "case-h5flow",
+      "name": "NZXT H5 Flow",
+      "brand": "NZXT",
+      "category": "CASE",
+      "priceSourceUrl": "https://www.tokopedia.com/find/nzxt-h5-flow"
+    },
+    {
+      "price": 565000,
+      "power": 5,
+      "description": "Casing mATX compact dengan panel kaca. Cukup untuk GPU 300mm dan build harian.",
+      "stock": 10,
+      "supportedFormFactors": [
+        "mATX",
+        "ITX"
+      ],
+      "maxGpuLength": 300,
+      "marketQuery": "aerocool trinity mini v2",
+      "matchTokens": [
+        "trinity",
+        "mini"
+      ],
+      "excludeTokens": [
+        "fan",
+        "pc",
+        "build",
+        "rakitan"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:53.002Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 565000,
+          "at": "2026-11-11T06:18:51.289Z"
+        },
+        {
+          "price": 565000,
+          "at": "2026-11-11T06:20:53.002Z"
+        }
+      ],
+      "id": "case-trinity",
+      "name": "Aerocool Trinity Mini V2",
+      "brand": "Aerocool",
+      "category": "CASE",
+      "priceSourceUrl": "https://www.tokopedia.com/find/aerocool-trinity-mini-v2"
+    },
+    {
+      "price": 4450000,
+      "power": 18,
+      "description": "AIO 360mm dengan layar LCD dan fan RGB. Pendinginan premium sekaligus pusat estetika build.",
+      "stock": 3,
+      "supportedSockets": [
+        "AM5",
+        "LGA1700",
+        "LGA1851"
+      ],
+      "maxTdp": 350,
+      "marketQuery": "nzxt kraken elite 360",
+      "matchTokens": [
+        "kraken",
+        "elite",
+        "360"
+      ],
+      "excludeTokens": [
+        "laptop",
+        "240",
+        "280"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:54.704Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 4450000,
+          "at": "2026-11-11T06:18:51.708Z"
+        },
+        {
+          "price": 4450000,
+          "at": "2026-11-11T06:20:54.704Z"
+        }
+      ],
+      "id": "cooler-kraken360",
+      "name": "NZXT Kraken Elite 360",
+      "brand": "NZXT",
+      "category": "COOLER",
+      "priceSourceUrl": "https://www.tokopedia.com/find/nzxt-kraken-elite-360"
+    },
+    {
+      "price": 1874000,
+      "power": 18,
+      "description": "AIO 360mm dengan performa pendinginan kelas atas dan fan VRM. Untuk CPU flagship yang panas.",
+      "stock": 4,
+      "supportedSockets": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1200",
+        "LGA1851"
+      ],
+      "maxTdp": 350,
+      "marketQuery": "arctic liquid freezer iii 360",
+      "matchTokens": [
+        "liquid",
+        "freezer",
+        "360"
+      ],
+      "excludeTokens": [
+        "laptop",
+        "240",
+        "280"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:55.991Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 1874000,
+          "at": "2026-11-11T06:18:52.812Z"
+        },
+        {
+          "price": 1874000,
+          "at": "2026-11-11T06:20:55.991Z"
+        }
+      ],
+      "id": "cooler-lf3-360",
+      "name": "Arctic Liquid Freezer III 360",
+      "brand": "Arctic",
+      "category": "COOLER",
+      "priceSourceUrl": "https://www.tokopedia.com/find/arctic-liquid-freezer-iii-360"
+    },
+    {
+      "price": 720000,
+      "power": 12,
+      "description": "Liquid cooler 240mm dengan RGB. Untuk CPU panas dan casing dengan dukungan radiator.",
+      "stock": 6,
+      "supportedSockets": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1200",
+        "LGA1851"
+      ],
+      "maxTdp": 250,
+      "marketQuery": "deepcool le520 240",
+      "matchTokens": [
+        "le520"
+      ],
+      "excludeTokens": [
+        "laptop"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:57.050Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 720000,
+          "at": "2026-11-11T06:18:52.745Z"
+        },
+        {
+          "price": 720000,
+          "at": "2026-11-11T06:20:57.050Z"
+        }
+      ],
+      "id": "cooler-le520",
+      "name": "DeepCool LE520 240mm AIO",
+      "brand": "DeepCool",
+      "category": "COOLER",
+      "priceSourceUrl": "https://www.tokopedia.com/find/deepcool-le520-240"
+    },
+    {
+      "price": 575000,
+      "power": 6,
+      "description": "Dual tower dual fan dengan performa luar biasa. Mampu menandingi AIO 240mm di harga jauh lebih murah.",
+      "stock": 8,
+      "supportedSockets": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1200",
+        "LGA1851"
+      ],
+      "maxTdp": 245,
+      "marketQuery": "thermalright peerless assassin 120 se",
+      "matchTokens": [
+        "peerless",
+        "assassin"
+      ],
+      "excludeTokens": [
+        "laptop"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:20:59.606Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 575000,
+          "at": "2026-11-11T06:18:54.072Z"
+        },
+        {
+          "price": 575000,
+          "at": "2026-11-11T06:20:59.606Z"
+        }
+      ],
+      "id": "cooler-pa120",
+      "name": "Thermalright Peerless Assassin 120 SE",
+      "brand": "Thermalright",
+      "category": "COOLER",
+      "priceSourceUrl": "https://www.tokopedia.com/find/thermalright-peerless-assassin-120-se"
+    },
+    {
+      "price": 320000,
+      "power": 5,
+      "description": "Tower 4 heatpipe dengan fan 120mm dan pemasangan mudah. Andalan untuk build menengah.",
+      "stock": 12,
+      "supportedSockets": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1200",
+        "LGA1851"
+      ],
+      "maxTdp": 220,
+      "marketQuery": "deepcool ag400",
+      "matchTokens": [
+        "ag400"
+      ],
+      "excludeTokens": [
+        "laptop",
+        "ak400"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:21:00.904Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 320000,
+          "at": "2026-11-11T06:18:54.063Z"
+        },
+        {
+          "price": 320000,
+          "at": "2026-11-11T06:21:00.904Z"
+        }
+      ],
+      "id": "cooler-ag400",
+      "name": "DeepCool AG400",
+      "brand": "DeepCool",
+      "category": "COOLER",
+      "priceSourceUrl": "https://www.tokopedia.com/find/deepcool-ag400"
+    },
+    {
+      "price": 575000,
+      "power": 5,
+      "description": "Cooler tower 4 heatpipe dengan performa di atas harga. Pilihan hemat untuk CPU 65W.",
+      "stock": 14,
+      "supportedSockets": [
+        "AM4",
+        "AM5",
+        "LGA1700",
+        "LGA1200",
+        "LGA1851"
+      ],
+      "maxTdp": 180,
+      "marketQuery": "id cooling se-224-xt",
+      "matchTokens": [
+        "se-224"
+      ],
+      "excludeTokens": [
+        "laptop"
+      ],
+      "priceUpdatedAt": "2026-11-11T06:21:03.660Z",
+      "priceSource": "tokopedia",
+      "priceHistory": [
+        {
+          "price": 575000,
+          "at": "2026-11-11T06:18:56.864Z"
+        },
+        {
+          "price": 575000,
+          "at": "2026-11-11T06:21:03.660Z"
+        }
+      ],
+      "id": "cooler-se224",
+      "name": "ID-Cooling SE-224-XT",
+      "brand": "ID-Cooling",
+      "category": "COOLER",
+      "priceSourceUrl": "https://www.tokopedia.com/find/id-cooling-se-224-xt"
+    }
+  ]
+}
