@@ -35,6 +35,19 @@ finished rig in an interactive 3D preview.
 | --- | --- |
 | ![Builder workspace](docs/screenshots/builder.png) | ![3D preview](docs/screenshots/3d-preview.png) |
 
+## Development timeline
+
+| Date | Milestone |
+| --- | --- |
+| 2026-11-11 | Foundation: catalog, compatibility engine, builder, auth, saved builds, admin |
+| 2026-11-12 | Tokopedia price refresh, price history, presets, catalog expansion |
+| 2026-11-17 | Interactive 3D preview and builder integration |
+| 2026-11-25 | Catalog expanded to 240 parts, 3D lighting/labels/PNG export |
+| 2026-11-26 | MySQL dump, screenshots, README, CI, and v1.0.0 release |
+
+See **[CHANGELOG.md](CHANGELOG.md)** for the detailed feature history and the
+commit conventions used for future progress.
+
 ## Tech stack
 
 | Layer | Technology |
