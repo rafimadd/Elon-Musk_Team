@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * Refresh harga pasar dari hasil pencarian Tokopedia.
- * Jalankan: node scripts/refresh-prices.mjs [--limit=12] [--category=GPU] [--dry]
+ * Refresh market prices from Tokopedia search results.
+ * Run: node scripts/refresh-prices.mjs [--limit=12] [--category=GPU] [--source=estimated] [--dry]
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -21,6 +21,7 @@ const args = Object.fromEntries(
 const DRY = args.dry === "true";
 const LIMIT = Number(args.limit || 999);
 const CATEGORY = args.category || "";
+const SOURCE = args.source || "";
 const DELAY = Number(args.delay || 450);
 const CONCURRENCY = Number(args.concurrency || 2);
 
@@ -43,6 +44,11 @@ function hasToken(title, token) {
   return normalize(t).includes(normalize(token));
 }
 
+function isPlaceholderPrice(price) {
+  const digits = String(price);
+  return /^(\d)\1{5,}$/.test(digits);
+}
+
 function extractProducts(html) {
   const parts = html.split('data-testid="divFindProduct#');
   const items = [];
@@ -61,7 +67,8 @@ function extractProducts(html) {
     const priceMatch = chunk.match(/>Rp\s?([\d.]+)</);
     if (!title || !priceMatch) continue;
     const price = parseInt(priceMatch[1].replace(/\./g, ""), 10);
-    if (!Number.isFinite(price) || price < 100_000 || price > 90_000_000) continue;
+    if (!Number.isFinite(price) || price < 100_000 || price > 250_000_000) continue;
+    if (isPlaceholderPrice(price)) continue;
     items.push({ title, price });
     if (items.length >= 16) break;
   }
@@ -87,7 +94,7 @@ async function fetchSearch(query) {
     }
     throw new Error(`HTTP ${res.status}`);
   }
-  throw new Error("Diblokir Tokopedia");
+  throw new Error("Blocked by Tokopedia");
 }
 
 function pickPrice(products, component) {
@@ -97,10 +104,10 @@ function pickPrice(products, component) {
     (p) => tokens.every((t) => hasToken(p.title, t)) && !excludes.some((t) => hasToken(p.title, t))
   );
   const loose = products.filter((p) => tokens.every((t) => hasToken(p.title, t)));
-  const pool = strict.length >= 3 ? strict : loose;
+  const pool = strict.length > 0 ? strict : loose;
   if (!pool.length) return { price: 0, samples: 0, titles: [] };
   const prices = pool.map((p) => p.price).sort((a, b) => a - b);
-  // Buang 10% termurah & termahal jika sampel cukup banyak.
+  // Drop the cheapest and most expensive 10% when there are enough samples.
   const cut = prices.length >= 8 ? 1 : 0;
   const trimmed = prices.slice(cut, prices.length - cut || undefined);
   const median = trimmed[Math.floor((trimmed.length - 1) / 2)];
@@ -125,14 +132,15 @@ async function main() {
   const all = store.data[store.key];
   let targets = all.filter((c) => c.marketQuery);
   if (CATEGORY) targets = targets.filter((c) => c.category === CATEGORY);
+  if (SOURCE) targets = targets.filter((c) => c.priceSource === SOURCE);
   targets = targets.slice(0, LIMIT);
 
-  console.log(`Memperbarui ${targets.length} komponen dari Tokopedia...`);
+  console.log(`Refreshing ${targets.length} components from Tokopedia...`);
   let updated = 0;
   let failed = 0;
   const queue = [...targets];
 
-  async function worker(id) {
+  async function worker() {
     while (queue.length) {
       const component = queue.shift();
       if (!component) return;
@@ -142,13 +150,13 @@ async function main() {
         const result = pickPrice(products, component);
         if (!result.price) {
           failed++;
-          console.log(`✗ ${component.id}: tidak ada hasil cocok (${products.length} produk)`);
+          console.log(`x ${component.id}: no matching results (${products.length} products)`);
           continue;
         }
         const prev = component.price;
         const now = new Date().toISOString();
         console.log(
-          `✓ ${component.id}: ${formatRp(result.price)} (${result.samples} sampel, sebelumnya ${formatRp(prev)})`
+          `ok ${component.id}: ${formatRp(result.price)} (${result.samples} samples, previously ${formatRp(prev)})`
         );
         if (result.titles.length) console.log(`   ${result.titles[0]}`);
         if (!DRY) {
@@ -165,14 +173,14 @@ async function main() {
         updated++;
       } catch (err) {
         failed++;
-        console.log(`✗ ${component.id}: ${err.message}`);
+        console.log(`x ${component.id}: ${err.message}`);
       }
       await new Promise((r) => setTimeout(r, DELAY));
     }
   }
 
-  await Promise.all(Array.from({ length: CONCURRENCY }, (_, i) => worker(i)));
-  console.log(`\nSelesai. ${updated} diperbarui, ${failed} gagal.`);
+  await Promise.all(Array.from({ length: CONCURRENCY }, () => worker()));
+  console.log(`\nDone. ${updated} updated, ${failed} failed.`);
 }
 
 main().catch((e) => {
