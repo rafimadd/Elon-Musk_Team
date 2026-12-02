@@ -4,6 +4,14 @@ All notable changes to Rakitin are documented here. The project was built
 locally in phases; this file reconstructs the milestone history so reviewers can
 follow the progression.
 
+## [Unreleased]
+
+### Changed
+
+- 3D preview visual upgrade: dark studio backdrop, rounded case and part
+  geometry, stronger key lighting, clearer glass reflections, smoother camera
+  intro, and larger part labels.
+
 ## [1.0.0] — 2026-11-26
 
 ### Added

@@ -44,6 +44,7 @@ finished rig in an interactive 3D preview.
 | 2026-11-17 | Interactive 3D preview and builder integration |
 | 2026-11-25 | Catalog expanded to 240 parts, 3D lighting/labels/PNG export |
 | 2026-11-26 | MySQL dump, screenshots, README, CI, and v1.0.0 release |
+| 2026-12-02 | 3D preview visual upgrade: dark studio, rounded parts, polished camera |
 
 See **[CHANGELOG.md](CHANGELOG.md)** for the detailed feature history and the
 commit conventions used for future progress.

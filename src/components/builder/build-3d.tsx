@@ -4,6 +4,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { SelectedMap } from "@/lib/compatibility";
 import { CATEGORY_ACCENT, CATEGORY_META, CATEGORY_ORDER } from "@/lib/catalog-meta";
 import { formatIDR } from "@/lib/format";
@@ -98,7 +99,7 @@ export function Build3D({
     }
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(0xe6edf5, 28, 52);
+    scene.fog = new THREE.Fog(0x0b1117, 30, 58);
 
     const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
     const clock = new THREE.Clock();
@@ -106,11 +107,11 @@ export function Build3D({
     scene.add(root);
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setClearColor(0xe8eef5, 1);
+    renderer.setClearColor(0x0b1117, 1);
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 1.14;
     if ("outputColorSpace" in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
 
     const pmrem = new THREE.PMREMGenerator(renderer);
@@ -119,35 +120,35 @@ export function Build3D({
     if (envTexture) {
       envTarget = pmrem.fromEquirectangular(envTexture);
       scene.environment = envTarget.texture;
-      if ("environmentIntensity" in scene) scene.environmentIntensity = 0.42;
+      if ("environmentIntensity" in scene) scene.environmentIntensity = 0.72;
       envTexture.dispose();
     }
     pmrem.dispose();
 
     const metal = new THREE.MeshStandardMaterial({
-      color: 0x72879c,
-      metalness: 0.5,
-      roughness: 0.32,
+      color: 0x4b5d70,
+      metalness: 0.72,
+      roughness: 0.28,
     });
     const metal2 = new THREE.MeshStandardMaterial({
-      color: 0x5f7388,
-      metalness: 0.46,
-      roughness: 0.44,
+      color: 0x394a5b,
+      metalness: 0.66,
+      roughness: 0.38,
     });
     const dark = new THREE.MeshStandardMaterial({
-      color: 0x33404f,
-      metalness: 0.32,
-      roughness: 0.5,
+      color: 0x1d2733,
+      metalness: 0.4,
+      roughness: 0.48,
     });
     const graphite = new THREE.MeshStandardMaterial({
-      color: 0x3f4e5e,
-      metalness: 0.36,
-      roughness: 0.46,
+      color: 0x2b3745,
+      metalness: 0.55,
+      roughness: 0.4,
     });
     const silver = new THREE.MeshStandardMaterial({
       color: 0xf2f6fb,
-      metalness: 0.88,
-      roughness: 0.18,
+      metalness: 0.92,
+      roughness: 0.14,
     });
     const gold = new THREE.MeshStandardMaterial({
       color: 0xe0ac4b,
@@ -160,23 +161,33 @@ export function Build3D({
       roughness: 0.3,
     });
     const pcb = new THREE.MeshStandardMaterial({
-      color: 0x2f7a55,
-      metalness: 0.16,
-      roughness: 0.55,
+      color: 0x1f6b4a,
+      metalness: 0.18,
+      roughness: 0.5,
     });
     const pcbDark = new THREE.MeshStandardMaterial({
-      color: 0x235c40,
-      metalness: 0.14,
-      roughness: 0.58,
+      color: 0x174d36,
+      metalness: 0.16,
+      roughness: 0.54,
     });
     const glass = new THREE.MeshPhysicalMaterial({
-      color: 0xcfe8ff,
+      color: 0xbcd9f5,
       metalness: 0,
-      roughness: 0.06,
+      roughness: 0.04,
       transparent: true,
-      opacity: 0.07,
+      opacity: 0.1,
       side: THREE.DoubleSide,
       depthWrite: false,
+      clearcoat: 1,
+      clearcoatRoughness: 0.04,
+      envMapIntensity: 1.5,
+    });
+    const frontMesh = new THREE.MeshStandardMaterial({
+      color: 0x33465a,
+      metalness: 0.55,
+      roughness: 0.55,
+      transparent: true,
+      opacity: 0.32,
     });
 
     const glowMaterials: { material: any; base: number; phase: number }[] = [];
@@ -198,8 +209,22 @@ export function Build3D({
       return material;
     }
 
-    function box(w: number, h: number, d: number, material: any, x = 0, y = 0, z = 0) {
-      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+    function box(
+      w: number,
+      h: number,
+      d: number,
+      material: any,
+      x = 0,
+      y = 0,
+      z = 0,
+      radius = 0
+    ) {
+      const maxRadius = Math.max(0, Math.min(w, h, d) / 2 - 0.001);
+      const geometry =
+        radius > 0
+          ? new RoundedBoxGeometry(w, h, d, 3, Math.min(radius, maxRadius))
+          : new THREE.BoxGeometry(w, h, d);
+      const mesh = new THREE.Mesh(geometry, material);
       mesh.position.set(x, y, z);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
@@ -308,16 +333,45 @@ export function Build3D({
 
     function makeBackdropTexture() {
       const textureCanvas = document.createElement("canvas");
-      textureCanvas.width = 64;
-      textureCanvas.height = 512;
+      textureCanvas.width = 1024;
+      textureCanvas.height = 1024;
       const context = textureCanvas.getContext("2d");
       if (!context) return null;
-      const gradient = context.createLinearGradient(0, 0, 0, 512);
-      gradient.addColorStop(0, "#f4f8fc");
-      gradient.addColorStop(0.42, "#dfe8f2");
-      gradient.addColorStop(1, "#a9bbcd");
+
+      const gradient = context.createLinearGradient(0, 0, 0, 1024);
+      gradient.addColorStop(0, "#070b10");
+      gradient.addColorStop(0.35, "#111b26");
+      gradient.addColorStop(0.62, "#1a2836");
+      gradient.addColorStop(1, "#080d13");
       context.fillStyle = gradient;
-      context.fillRect(0, 0, 64, 512);
+      context.fillRect(0, 0, 1024, 1024);
+
+      const halo = context.createRadialGradient(512, 430, 40, 512, 430, 520);
+      halo.addColorStop(0, "rgba(146, 178, 208, 0.42)");
+      halo.addColorStop(0.35, "rgba(94, 127, 158, 0.2)");
+      halo.addColorStop(1, "rgba(7, 11, 16, 0)");
+      context.fillStyle = halo;
+      context.fillRect(0, 0, 1024, 1024);
+
+      const limeGlow = context.createRadialGradient(190, 640, 0, 190, 640, 260);
+      limeGlow.addColorStop(0, "rgba(201, 247, 91, 0.1)");
+      limeGlow.addColorStop(1, "rgba(201, 247, 91, 0)");
+      context.fillStyle = limeGlow;
+      context.fillRect(0, 0, 1024, 1024);
+
+      const cyanGlow = context.createRadialGradient(840, 600, 0, 840, 600, 280);
+      cyanGlow.addColorStop(0, "rgba(100, 216, 255, 0.09)");
+      cyanGlow.addColorStop(1, "rgba(100, 216, 255, 0)");
+      context.fillStyle = cyanGlow;
+      context.fillRect(0, 0, 1024, 1024);
+
+      const vignette = context.createRadialGradient(512, 470, 260, 512, 470, 760);
+      vignette.addColorStop(0, "rgba(0, 0, 0, 0)");
+      vignette.addColorStop(0.72, "rgba(0, 0, 0, 0.28)");
+      vignette.addColorStop(1, "rgba(0, 0, 0, 0.72)");
+      context.fillStyle = vignette;
+      context.fillRect(0, 0, 1024, 1024);
+
       const texture = new THREE.CanvasTexture(textureCanvas);
       texture.colorSpace = THREE.SRGBColorSpace;
       return texture;
@@ -331,24 +385,36 @@ export function Build3D({
       if (!context) return null;
 
       const gradient = context.createLinearGradient(0, 0, 0, 512);
-      gradient.addColorStop(0, "#ffffff");
-      gradient.addColorStop(0.38, "#f4f8fc");
-      gradient.addColorStop(0.58, "#dde7f1");
-      gradient.addColorStop(1, "#a9b9c9");
+      gradient.addColorStop(0, "#f8fbff");
+      gradient.addColorStop(0.26, "#dfe9f4");
+      gradient.addColorStop(0.52, "#7e93a9");
+      gradient.addColorStop(0.74, "#2a3948");
+      gradient.addColorStop(1, "#0a0f15");
       context.fillStyle = gradient;
       context.fillRect(0, 0, 1024, 512);
 
-      const blobs: Array<[number, number, number, string]> = [
-        [190, 130, 190, "rgba(255,255,255,0.95)"],
-        [520, 90, 160, "rgba(255,255,255,0.85)"],
-        [840, 150, 220, "rgba(255,255,255,0.9)"],
-        [320, 330, 260, "rgba(201,247,91,0.18)"],
-        [760, 360, 240, "rgba(100,216,255,0.16)"],
+      const softboxes: Array<[number, number, number, number, string]> = [
+        [120, 70, 250, 120, "rgba(255,255,255,0.98)"],
+        [470, 52, 190, 96, "rgba(255,255,255,0.9)"],
+        [820, 76, 240, 130, "rgba(255,255,255,0.95)"],
       ];
-      for (const [x, y, radius, color] of blobs) {
+      for (const [x, y, w, h, color] of softboxes) {
+        const glow = context.createRadialGradient(x, y, 0, x, y, Math.max(w, h));
+        glow.addColorStop(0, color);
+        glow.addColorStop(0.55, color.replace(/[\d.]+\)$/, "0.35)"));
+        glow.addColorStop(1, "rgba(255,255,255,0)");
+        context.fillStyle = glow;
+        context.fillRect(0, 0, 1024, 512);
+      }
+
+      const accents: Array<[number, number, number, string]> = [
+        [120, 360, 240, "rgba(201,247,91,0.22)"],
+        [900, 340, 260, "rgba(100,216,255,0.2)"],
+      ];
+      for (const [x, y, radius, color] of accents) {
         const glow = context.createRadialGradient(x, y, 0, x, y, radius);
         glow.addColorStop(0, color);
-        glow.addColorStop(1, "rgba(255,255,255,0)");
+        glow.addColorStop(1, "rgba(0,0,0,0)");
         context.fillStyle = glow;
         context.fillRect(0, 0, 1024, 512);
       }
@@ -400,44 +466,44 @@ export function Build3D({
 
     function makeLabelSprite(text: string, accent: string) {
       const labelCanvas = document.createElement("canvas");
-      labelCanvas.width = 512;
-      labelCanvas.height = 128;
+      labelCanvas.width = 640;
+      labelCanvas.height = 160;
       const context = labelCanvas.getContext("2d");
       if (!context) return null;
 
-      context.clearRect(0, 0, 512, 128);
-      const radius = 28;
+      context.clearRect(0, 0, 640, 160);
+      const radius = 34;
       context.beginPath();
-      context.moveTo(radius, 8);
-      context.lineTo(512 - radius, 8);
-      context.quadraticCurveTo(504, 8, 504, 16 + radius);
-      context.lineTo(504, 112 - radius);
-      context.quadraticCurveTo(504, 120, 512 - radius, 120);
-      context.lineTo(radius, 120);
-      context.quadraticCurveTo(8, 120, 8, 112 - radius);
-      context.lineTo(8, 16 + radius);
-      context.quadraticCurveTo(8, 8, radius, 8);
+      context.moveTo(radius, 10);
+      context.lineTo(640 - radius, 10);
+      context.quadraticCurveTo(630, 10, 630, 20 + radius);
+      context.lineTo(630, 140 - radius);
+      context.quadraticCurveTo(630, 150, 640 - radius, 150);
+      context.lineTo(radius, 150);
+      context.quadraticCurveTo(10, 150, 10, 140 - radius);
+      context.lineTo(10, 20 + radius);
+      context.quadraticCurveTo(10, 10, radius, 10);
       context.closePath();
-      context.fillStyle = "rgba(9, 14, 20, 0.82)";
+      context.fillStyle = "rgba(6, 11, 17, 0.88)";
       context.fill();
-      context.lineWidth = 4;
+      context.lineWidth = 5;
       context.strokeStyle = accent;
       context.stroke();
 
       context.fillStyle = accent;
       context.beginPath();
-      context.arc(44, 64, 9, 0, Math.PI * 2);
+      context.arc(54, 80, 11, 0, Math.PI * 2);
       context.fill();
 
       context.fillStyle = "#f2f6fb";
-      context.font = "700 42px Inter, system-ui, sans-serif";
+      context.font = "700 46px Inter, system-ui, sans-serif";
       context.textAlign = "left";
       context.textBaseline = "middle";
-      context.fillText(text, 70, 66);
+      context.fillText(text, 88, 82);
 
       const texture = new THREE.CanvasTexture(labelCanvas);
       texture.colorSpace = THREE.SRGBColorSpace;
-      texture.anisotropy = 4;
+      texture.anisotropy = 8;
       const sprite = new THREE.Sprite(
         new THREE.SpriteMaterial({
           map: texture,
@@ -446,7 +512,7 @@ export function Build3D({
           depthWrite: false,
         })
       );
-      sprite.scale.set(0.95, 0.2375, 1);
+      sprite.scale.set(1.15, 0.2875, 1);
       sprite.renderOrder = 20;
       return sprite;
     }
@@ -474,9 +540,17 @@ export function Build3D({
     const backdrop = makeBackdropTexture();
     if (backdrop) scene.background = backdrop;
 
+    const platformBase = new THREE.Mesh(
+      new THREE.CylinderGeometry(5.15, 5.35, 0.16, 96),
+      new THREE.MeshStandardMaterial({ color: 0x070b10, metalness: 0.32, roughness: 0.64 })
+    );
+    platformBase.position.y = -0.24;
+    platformBase.receiveShadow = true;
+    scene.add(platformBase);
+
     const platform = new THREE.Mesh(
       new THREE.CylinderGeometry(4.6, 4.6, 0.14, 96),
-      new THREE.MeshStandardMaterial({ color: 0x2f3d4c, metalness: 0.28, roughness: 0.52 })
+      new THREE.MeshStandardMaterial({ color: 0x0a1119, metalness: 0.35, roughness: 0.6 })
     );
     platform.position.y = -0.14;
     platform.receiveShadow = true;
@@ -484,25 +558,33 @@ export function Build3D({
 
     const platformTop = new THREE.Mesh(
       new THREE.CylinderGeometry(4.55, 4.55, 0.02, 96),
-      new THREE.MeshStandardMaterial({ color: 0x415365, metalness: 0.3, roughness: 0.48 })
+      new THREE.MeshStandardMaterial({ color: 0x111a24, metalness: 0.38, roughness: 0.56 })
     );
     platformTop.position.y = -0.065;
     platformTop.receiveShadow = true;
     scene.add(platformTop);
 
     const platformRing = new THREE.Mesh(
-      new THREE.TorusGeometry(4.5, 0.018, 8, 140),
-      glowMaterial("#c9f75b", 0.85)
+      new THREE.TorusGeometry(4.5, 0.02, 8, 160),
+      glowMaterial("#c9f75b", 1.2)
     );
     platformRing.rotation.x = Math.PI / 2;
     platformRing.position.y = -0.052;
     scene.add(platformRing);
 
-    const polarGrid = new THREE.PolarGridHelper(4.25, 16, 9, 80, 0x5c7288, 0x7c92a8);
+    const platformRingInner = new THREE.Mesh(
+      new THREE.TorusGeometry(3.86, 0.008, 6, 140),
+      glowMaterial("#64d8ff", 0.7)
+    );
+    platformRingInner.rotation.x = Math.PI / 2;
+    platformRingInner.position.y = -0.05;
+    scene.add(platformRingInner);
+
+    const polarGrid = new THREE.PolarGridHelper(4.25, 16, 9, 80, 0x33465a, 0x4c637a);
     polarGrid.position.y = -0.045;
     const gridMaterial: any = polarGrid.material;
     gridMaterial.transparent = true;
-    gridMaterial.opacity = 0.42;
+    gridMaterial.opacity = 0.38;
     scene.add(polarGrid);
 
     const glowTexture = makeGlowTexture();
@@ -514,6 +596,7 @@ export function Build3D({
           transparent: true,
           depthWrite: false,
           blending: THREE.AdditiveBlending,
+          opacity: 0.5,
         })
       );
       glowPlane.rotation.x = -Math.PI / 2;
@@ -524,12 +607,12 @@ export function Build3D({
     const contactShadowTexture = makeContactShadowTexture();
     if (contactShadowTexture) {
       const contactShadow = new THREE.Mesh(
-        new THREE.PlaneGeometry(5.2, 5.2),
+        new THREE.PlaneGeometry(5.4, 5.4),
         new THREE.MeshBasicMaterial({
           map: contactShadowTexture,
           transparent: true,
           depthWrite: false,
-          opacity: 1,
+          opacity: 0.95,
         })
       );
       contactShadow.rotation.x = -Math.PI / 2;
@@ -537,10 +620,10 @@ export function Build3D({
       scene.add(contactShadow);
     }
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xb9c9da, 0.55));
-    scene.add(new THREE.AmbientLight(0xffffff, 0.14));
+    scene.add(new THREE.HemisphereLight(0xdfeaff, 0x101821, 0.38));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.08));
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 3.1);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 4.2);
     keyLight.position.set(7, 10, 8);
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
@@ -550,32 +633,37 @@ export function Build3D({
     keyLight.shadow.camera.bottom = -2;
     keyLight.shadow.camera.near = 0.5;
     keyLight.shadow.camera.far = 28;
-    keyLight.shadow.bias = -0.0004;
+    keyLight.shadow.bias = -0.0003;
+    keyLight.shadow.normalBias = 0.02;
     scene.add(keyLight);
 
-    const fillLight = new THREE.DirectionalLight(0xdbe8ff, 0.85);
+    const fillLight = new THREE.DirectionalLight(0xbfd9ff, 1.35);
     fillLight.position.set(-8, 5, 6);
     scene.add(fillLight);
 
-    const rimLight = new THREE.DirectionalLight(0xffffff, 1.5);
+    const rimLight = new THREE.DirectionalLight(0xffffff, 2.4);
     rimLight.position.set(-2, 6, -9);
     scene.add(rimLight);
 
-    const topLight = new THREE.PointLight(0xffffff, 10, 12, 2);
+    const frontFill = new THREE.DirectionalLight(0xd9e8ff, 0.85);
+    frontFill.position.set(0, 3, 9);
+    scene.add(frontFill);
+
+    const topLight = new THREE.PointLight(0xffffff, 16, 14, 2);
     topLight.position.set(0, 6.4, 0.5);
     scene.add(topLight);
 
-    const interiorLight = new THREE.PointLight(0xfff3df, 8, 8, 2);
+    const interiorLight = new THREE.PointLight(0xffe9c9, 11, 9, 2);
     interiorLight.position.set(0.8, 3.6, 1.1);
     scene.add(interiorLight);
 
-    const limeLight = new THREE.PointLight(0xc9f75b, 10, 14, 2);
+    const limeLight = new THREE.PointLight(0xc9f75b, 14, 14, 2);
     limeLight.position.set(-5, 3.2, 4.2);
     scene.add(limeLight);
-    const cyanLight = new THREE.PointLight(0x64d8ff, 9, 14, 2);
+    const cyanLight = new THREE.PointLight(0x64d8ff, 12, 14, 2);
     cyanLight.position.set(5.2, 2.6, 3.2);
     scene.add(cyanLight);
-    const violetLight = new THREE.PointLight(0xb79cff, 7, 14, 2);
+    const violetLight = new THREE.PointLight(0xb79cff, 9, 14, 2);
     violetLight.position.set(0, 5.2, -4.8);
     scene.add(violetLight);
 
@@ -606,25 +694,34 @@ export function Build3D({
     for (const sx of [-1, 1]) {
       for (const sz of [-1, 1]) {
         caseGroup.add(
-          box(beam, H, beam, metal, sx * (W / 2 - beam / 2), H / 2 + 0.1, sz * (D / 2 - beam / 2))
+          box(
+            beam,
+            H,
+            beam,
+            metal,
+            sx * (W / 2 - beam / 2),
+            H / 2 + 0.1,
+            sz * (D / 2 - beam / 2),
+            0.018
+          )
         );
       }
     }
     for (const y of [0.12, H + 0.1]) {
       for (const sz of [-1, 1]) {
-        caseGroup.add(box(W, beam, beam, metal, 0, y, sz * (D / 2 - beam / 2)));
+        caseGroup.add(box(W, beam, beam, metal, 0, y, sz * (D / 2 - beam / 2), 0.018));
       }
       for (const sx of [-1, 1]) {
-        caseGroup.add(box(beam, beam, D, metal, sx * (W / 2 - beam / 2), y, 0));
+        caseGroup.add(box(beam, beam, D, metal, sx * (W / 2 - beam / 2), y, 0, 0.018));
       }
     }
 
     // Bottom tray + rear panel
-    caseGroup.add(box(W, 0.05, D, metal2, 0, 0.1, 0));
-    caseGroup.add(box(W, H, 0.04, metal2, 0, H / 2 + 0.1, -D / 2 + 0.02));
+    caseGroup.add(box(W, 0.05, D, metal2, 0, 0.1, 0, 0.02));
+    caseGroup.add(box(W, H, 0.04, graphite, 0, H / 2 + 0.1, -D / 2 + 0.02));
 
     // Motherboard tray + CPU cutout + cable grommets
-    caseGroup.add(box(W - 0.18, H - 0.32, 0.03, metal2, 0, H / 2 + 0.12, -D / 2 + 0.08));
+    caseGroup.add(box(W - 0.18, H - 0.32, 0.03, graphite, 0, H / 2 + 0.12, -D / 2 + 0.08));
     caseGroup.add(box(0.82, 0.82, 0.02, dark, -0.32, 3.02, -D / 2 + 0.095));
     for (const y of [1.45, 2.25, 3.05]) {
       const grommet = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.035, 8, 24), dark);
@@ -633,10 +730,10 @@ export function Build3D({
     }
 
     // Top panel with two fan openings and grille bars
-    caseGroup.add(box(W, 0.05, 0.22, metal2, 0, H + 0.1, D / 2 - 0.11));
-    caseGroup.add(box(W, 0.05, 0.22, metal2, 0, H + 0.1, -D / 2 + 0.11));
-    caseGroup.add(box(0.22, 0.05, D - 0.44, metal2, W / 2 - 0.11, H + 0.1, 0));
-    caseGroup.add(box(0.22, 0.05, D - 0.44, metal2, -W / 2 + 0.11, H + 0.1, 0));
+    caseGroup.add(box(W, 0.05, 0.22, metal2, 0, H + 0.1, D / 2 - 0.11, 0.015));
+    caseGroup.add(box(W, 0.05, 0.22, metal2, 0, H + 0.1, -D / 2 + 0.11, 0.015));
+    caseGroup.add(box(0.22, 0.05, D - 0.44, metal2, W / 2 - 0.11, H + 0.1, 0, 0.015));
+    caseGroup.add(box(0.22, 0.05, D - 0.44, metal2, -W / 2 + 0.11, H + 0.1, 0, 0.015));
     caseGroup.add(box(W - 0.44, 0.05, 0.08, metal2, 0, H + 0.1, 0));
     for (const side of [-1, 1]) {
       for (let i = 0; i < 7; i += 1) {
@@ -648,21 +745,7 @@ export function Build3D({
 
     // Front mesh + slats + badge + RGB edge
     caseGroup.add(
-      box(
-        W,
-        H,
-        0.03,
-        new THREE.MeshStandardMaterial({
-          color: 0x8fa2b5,
-          metalness: 0.3,
-          roughness: 0.56,
-          transparent: true,
-          opacity: 0.34,
-        }),
-        0,
-        H / 2 + 0.1,
-        D / 2 - 0.02
-      )
+      box(W, H, 0.03, frontMesh, 0, H / 2 + 0.1, D / 2 - 0.02)
     );
     for (let i = 0; i < 14; i += 1) {
       caseGroup.add(box(W * 0.86, 0.012, 0.02, metal2, 0, 0.35 + i * 0.32, D / 2 + 0.005));
@@ -688,8 +771,8 @@ export function Build3D({
     caseGroup.add(box(0.035, 0.018, 0.035, dark, 0.92, H + 0.18, D / 2 - 0.2));
 
     // PSU shroud (front half, so the PSU stays visible)
-    caseGroup.add(box(W - 0.16, 0.06, 1.5, graphite, 0, 1.16, 0.95));
-    caseGroup.add(box(W - 0.16, 0.015, 0.02, glowMaterial(CATEGORY_ACCENT.PSU, 1.1), 0, 1.19, 1.69));
+    caseGroup.add(box(W - 0.16, 0.06, 1.5, graphite, 0, 1.16, 0.95, 0.02));
+    caseGroup.add(box(W - 0.16, 0.015, 0.02, glowMaterial(CATEGORY_ACCENT.PSU, 1.3), 0, 1.19, 1.69));
     caseGroup.add(box(0.03, 0.34, 0.06, graphite, W / 2 - 0.12, 1.33, 0.95));
 
     // Interior RGB strips
@@ -735,10 +818,11 @@ export function Build3D({
     // ---------------------------------------------------------------------
     const glassGroup = new THREE.Group();
     caseGroup.add(glassGroup);
+    let reflectionMesh: any = null;
     const glassPanel = box(0.025, H - 0.18, D - 0.18, glass, W / 2 + 0.015, H / 2 + 0.1, 0);
     glassPanel.castShadow = false;
     glassPanel.receiveShadow = false;
-    outline(glassPanel, 0x64d8ff, 0.45);
+    outline(glassPanel, 0x64d8ff, 0.55);
     glassGroup.add(glassPanel);
 
     const reflectionTexture = makeReflectionTexture();
@@ -748,13 +832,14 @@ export function Build3D({
         new THREE.MeshBasicMaterial({
           map: reflectionTexture,
           transparent: true,
-          opacity: 0.26,
+          opacity: 0.34,
           depthWrite: false,
         })
       );
       reflection.position.set(W / 2 + 0.032, H / 2 + 0.1, 0);
       reflection.rotation.y = Math.PI / 2;
       glassGroup.add(reflection);
+      reflectionMesh = reflection;
     }
 
     for (const sy of [-1, 1]) {
@@ -1100,7 +1185,7 @@ export function Build3D({
       for (let i = 0; i < 17; i += 1) {
         coolerGroup.add(box(0.94, 0.018, 0.6, silver, -0.32, 3.3 + i * 0.052, boardZ + 0.2));
       }
-      coolerGroup.add(box(0.98, 0.06, 0.64, graphite, -0.32, 4.22, boardZ + 0.2));
+      coolerGroup.add(box(0.98, 0.06, 0.64, graphite, -0.32, 4.22, boardZ + 0.2, 0.02));
       coolerGroup.add(
         box(0.72, 0.016, 0.02, glowMaterial(coolerAccent, 1.4), -0.32, 4.25, boardZ + 0.53)
       );
@@ -1142,11 +1227,11 @@ export function Build3D({
     const gpuZ = -D / 2 + 0.28 + gpuLength / 2;
     const gpuAccent = CATEGORY_ACCENT.GPU;
 
-    const gpuBody = box(0.62, 0.44, gpuLength, graphite, 0, 1.55, gpuZ);
-    outline(gpuBody, 0xff7a9c, 0.2);
+    const gpuBody = box(0.62, 0.44, gpuLength, graphite, 0, 1.55, gpuZ, 0.045);
+    outline(gpuBody, 0xff7a9c, 0.24);
     gpuGroup.add(gpuBody);
-    gpuGroup.add(box(0.64, 0.04, gpuLength * 0.96, metal2, 0, 1.31, gpuZ));
-    gpuGroup.add(box(0.6, 0.03, gpuLength * 0.94, silver, 0, 1.79, gpuZ));
+    gpuGroup.add(box(0.64, 0.04, gpuLength * 0.96, metal2, 0, 1.31, gpuZ, 0.015));
+    gpuGroup.add(box(0.6, 0.03, gpuLength * 0.94, silver, 0, 1.79, gpuZ, 0.012));
     gpuGroup.add(box(0.012, 0.05, gpuLength * 0.78, glowMaterial(gpuAccent, 1.6), 0.32, 1.44, gpuZ));
     gpuGroup.add(box(0.02, 0.016, gpuLength * 0.5, glowMaterial(gpuAccent, 1.2), 0, 1.805, gpuZ));
 
@@ -1223,8 +1308,8 @@ export function Build3D({
     const psuGroup = new THREE.Group();
     caseGroup.add(psuGroup);
     const psuAccent = CATEGORY_ACCENT.PSU;
-    psuGroup.add(box(1.9, 0.9, 1.6, graphite, 0, 0.62, -1.25));
-    psuGroup.add(box(1.92, 0.05, 1.62, metal, 0, 1.1, -1.25));
+    psuGroup.add(box(1.9, 0.9, 1.6, graphite, 0, 0.62, -1.25, 0.06));
+    psuGroup.add(box(1.92, 0.05, 1.62, metal, 0, 1.1, -1.25, 0.02));
     psuGroup.add(box(0.02, 0.05, 1.2, glowMaterial(psuAccent, 1.2), 0.96, 0.72, -1.25));
     for (const radius of [0.32, 0.22, 0.12]) {
       const ring = new THREE.Mesh(new THREE.TorusGeometry(radius, 0.008, 6, 40), metal);
@@ -1457,42 +1542,53 @@ export function Build3D({
     );
     addLabel(caseGroup, "CASE", CATEGORY_ACCENT.CASE, new THREE.Vector3(-1.42, 4.92, 0));
     const partGroups: { group: any; explode: any }[] = [
-      { group: glassGroup, explode: new THREE.Vector3(2.8, 0, 0) },
-      { group: frontFansGroup, explode: new THREE.Vector3(0, 0, 2.2) },
-      { group: ramGroup, explode: new THREE.Vector3(2.0, 0.2, 0) },
-      { group: coolerGroup, explode: new THREE.Vector3(0, 1.6, 0.2) },
-      { group: gpuGroup, explode: new THREE.Vector3(2.2, -0.1, 0.5) },
-      { group: psuGroup, explode: new THREE.Vector3(2.0, -0.2, 1.2) },
-      { group: storageGroup, explode: new THREE.Vector3(1.4, 0.2, 1.0) },
-      { group: motherboardGroup, explode: new THREE.Vector3(0, 0.2, -1.8) },
-      { group: rearFanGroup, explode: new THREE.Vector3(0, 0, -1.6) },
-      { group: topFansGroup, explode: new THREE.Vector3(0, 2.0, 0) },
+      { group: glassGroup, explode: new THREE.Vector3(2.4, 0, 0) },
+      { group: frontFansGroup, explode: new THREE.Vector3(0, 0, 2.0) },
+      { group: ramGroup, explode: new THREE.Vector3(1.5, 0.2, 0) },
+      { group: coolerGroup, explode: new THREE.Vector3(0, 1.5, 0.2) },
+      { group: gpuGroup, explode: new THREE.Vector3(1.7, -0.1, 0.5) },
+      { group: psuGroup, explode: new THREE.Vector3(1.6, -0.2, 1.0) },
+      { group: storageGroup, explode: new THREE.Vector3(1.2, 0.2, 0.9) },
+      { group: motherboardGroup, explode: new THREE.Vector3(0, 0.2, -1.2) },
+      { group: rearFanGroup, explode: new THREE.Vector3(0, 0, -1.4) },
+      { group: topFansGroup, explode: new THREE.Vector3(0, 1.8, 0) },
     ];
 
     // ---------------------------------------------------------------------
     // Camera orbit controls
     // ---------------------------------------------------------------------
     const orbit = {
-      theta: 0.62,
-      phi: 1.12,
-      radius: 11.8,
-      target: new THREE.Vector3(0, 2.2, 0),
+      theta: 0.55,
+      phi: 1.1,
+      radius: 11.2,
+      target: new THREE.Vector3(0, 2.25, 0),
     };
 
+    let explodeFactor = 0;
+    let introProgress = 0;
+    let introStart = performance.now();
+    let rotateDirection = 1;
+    const lookTarget = new THREE.Vector3();
+
     function updateCamera() {
+      const easedIntro = 1 - Math.pow(1 - introProgress, 3);
+      const radius = orbit.radius + explodeFactor * 2.2 + (1 - easedIntro) * 3.0;
       const sinPhi = Math.sin(orbit.phi);
+      lookTarget.set(orbit.target.x, orbit.target.y + explodeFactor * 0.25, orbit.target.z);
       camera.position.set(
-        orbit.target.x + orbit.radius * sinPhi * Math.sin(orbit.theta),
-        orbit.target.y + orbit.radius * Math.cos(orbit.phi),
-        orbit.target.z + orbit.radius * sinPhi * Math.cos(orbit.theta)
+        lookTarget.x + radius * sinPhi * Math.sin(orbit.theta),
+        lookTarget.y + radius * Math.cos(orbit.phi),
+        lookTarget.z + radius * sinPhi * Math.cos(orbit.theta)
       );
-      camera.lookAt(orbit.target);
+      camera.lookAt(lookTarget);
     }
 
     resetViewRef.current = () => {
-      orbit.theta = 0.62;
-      orbit.phi = 1.12;
-      orbit.radius = container.clientWidth < 700 ? 14.4 : 11.8;
+      orbit.theta = 0.55;
+      orbit.phi = 1.1;
+      orbit.radius = container.clientWidth < 700 ? 13.6 : 11.2;
+      introProgress = 0;
+      introStart = performance.now();
       updateCamera();
     };
 
@@ -1592,11 +1688,10 @@ export function Build3D({
     const resizeObserver = new ResizeObserver(resize);
     resizeObserver.observe(container);
     resize();
-    orbit.radius = container.clientWidth < 700 ? 14.4 : 11.8;
+    orbit.radius = container.clientWidth < 700 ? 13.6 : 11.2;
     updateCamera();
 
     let animationFrame = 0;
-    let explodeFactor = 0;
     let firstFrame = true;
 
     function animate() {
@@ -1604,18 +1699,37 @@ export function Build3D({
       const delta = Math.min(clock.getDelta(), 0.05);
       const elapsed = clock.elapsedTime;
 
+      if (introProgress < 1) {
+        introProgress = Math.min(1, (performance.now() - introStart) / 1250);
+      }
+
       if (
         autoRotateRef.current &&
         !dragging &&
         performance.now() - lastInteraction > 1100
       ) {
-        orbit.theta += delta * 0.16;
+        const minTheta = explodedRef.current ? 0.15 : 0.22;
+        const maxTheta = explodedRef.current ? 1.05 : 1.36;
+        if (orbit.theta < minTheta) {
+          orbit.theta += (minTheta - orbit.theta) * Math.min(1, delta * 2.4);
+        } else if (orbit.theta > maxTheta) {
+          orbit.theta += (maxTheta - orbit.theta) * Math.min(1, delta * 2.4);
+        } else {
+          orbit.theta += delta * 0.13 * rotateDirection;
+          if (orbit.theta > maxTheta) rotateDirection = -1;
+          if (orbit.theta < minTheta) rotateDirection = 1;
+        }
       }
 
       const explodeTarget = explodedRef.current ? 1 : 0;
       explodeFactor += (explodeTarget - explodeFactor) * Math.min(1, delta * 6);
       for (const part of partGroups) {
         part.group.position.copy(part.explode).multiplyScalar(explodeFactor);
+      }
+
+      (glassPanel.material as any).opacity = 0.1 * (1 - explodeFactor * 0.65);
+      if (reflectionMesh) {
+        (reflectionMesh.material as any).opacity = 0.34 * (1 - explodeFactor * 0.5);
       }
 
       for (const sprite of labelSprites) {
@@ -1745,12 +1859,14 @@ export function Build3D({
 
       <div ref={containerRef} className="relative z-0 min-h-0 flex-1">
         <canvas ref={canvasRef} className="h-full w-full touch-none" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,transparent_38%,rgba(2,5,9,0.58)_100%)]" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#04070b]/70 to-transparent" />
 
         {!ready && !error && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
-            <div className="flex flex-col items-center gap-3 rounded-2xl border border-black/[0.06] bg-white/75 px-8 py-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.35)] backdrop-blur">
-              <LoaderIcon className="h-6 w-6 animate-spin text-[#4d6b13]" />
-              <p className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-slate-500">
+            <div className="flex flex-col items-center gap-3 rounded-2xl border border-white/10 bg-[#0a121b]/80 px-8 py-6 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.8)] backdrop-blur-md">
+              <LoaderIcon className="h-6 w-6 animate-spin text-lime" />
+              <p className="font-mono text-[0.62rem] uppercase tracking-[0.18em] text-white/45">
                 Preparing 3D preview
               </p>
             </div>
@@ -1759,14 +1875,14 @@ export function Build3D({
 
         {error && (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 px-6 text-center">
-            <div className="flex max-w-sm flex-col items-center gap-4 rounded-2xl border border-black/[0.06] bg-white/80 px-8 py-6 shadow-[0_20px_60px_-30px_rgba(15,23,42,0.35)] backdrop-blur">
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-300/40 bg-amber-100 text-amber-600">
+            <div className="flex max-w-sm flex-col items-center gap-4 rounded-2xl border border-white/10 bg-[#0a121b]/85 px-8 py-6 shadow-[0_20px_60px_-30px_rgba(0,0,0,0.8)] backdrop-blur-md">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-amber-300/30 bg-amber-300/10 text-amber-300">
                 <AlertIcon className="h-5 w-5" />
               </span>
-              <p className="text-sm leading-relaxed text-slate-600">{error}</p>
+              <p className="text-sm leading-relaxed text-white/65">{error}</p>
               <button
                 onClick={onClose}
-                className="btn btn-sm border border-slate-300 bg-white text-slate-700 hover:bg-slate-50"
+                className="btn btn-sm border border-white/10 bg-white/[0.06] text-white/70 hover:bg-white/10 hover:text-white"
               >
                 Back to builder
               </button>
@@ -1775,11 +1891,11 @@ export function Build3D({
         )}
 
         <div className="pointer-events-none absolute left-4 top-4 hidden sm:block">
-          <div className="rounded-xl border border-black/[0.06] bg-white/75 px-3 py-2 shadow-[0_10px_30px_-20px_rgba(15,23,42,0.4)] backdrop-blur">
-            <p className="font-mono text-[0.55rem] uppercase tracking-[0.2em] text-slate-400">
+          <div className="rounded-xl border border-white/10 bg-[#0a121b]/70 px-3 py-2 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.8)] backdrop-blur-md">
+            <p className="font-mono text-[0.55rem] uppercase tracking-[0.2em] text-white/35">
               interactive_preview
             </p>
-            <p className="mt-1 text-[0.65rem] text-slate-500">
+            <p className="mt-1 text-[0.65rem] text-white/55">
               Drag to rotate · Scroll to zoom · Labels mark every part
             </p>
           </div>
@@ -1791,8 +1907,8 @@ export function Build3D({
             className={cn(
               "btn btn-sm border backdrop-blur-md",
               autoRotate
-                ? "border-[#7ea82a]/40 bg-[#eaf9c4]/90 text-[#3f5a12] shadow-sm"
-                : "border-black/10 bg-white/80 text-slate-600 hover:text-slate-900"
+                ? "border-[#c9f75b]/35 bg-[#c9f75b]/15 text-[#d8ff7a] shadow-[0_0_24px_-12px_rgba(201,247,91,0.7)]"
+                : "border-white/10 bg-white/[0.06] text-white/65 hover:bg-white/10 hover:text-white"
             )}
             aria-pressed={autoRotate}
           >
@@ -1806,8 +1922,8 @@ export function Build3D({
             className={cn(
               "btn btn-sm border backdrop-blur-md",
               exploded
-                ? "border-cyan-600/30 bg-cyan-100/90 text-cyan-800 shadow-sm"
-                : "border-black/10 bg-white/80 text-slate-600 hover:text-slate-900"
+                ? "border-cyan-300/35 bg-cyan-300/15 text-cyan-200 shadow-[0_0_24px_-12px_rgba(100,216,255,0.7)]"
+                : "border-white/10 bg-white/[0.06] text-white/65 hover:bg-white/10 hover:text-white"
             )}
             aria-pressed={exploded}
           >
@@ -1819,8 +1935,8 @@ export function Build3D({
             className={cn(
               "btn btn-sm border backdrop-blur-md",
               labels
-                ? "border-[#7ea82a]/40 bg-[#eaf9c4]/90 text-[#3f5a12] shadow-sm"
-                : "border-black/10 bg-white/80 text-slate-600 hover:text-slate-900"
+                ? "border-[#c9f75b]/35 bg-[#c9f75b]/15 text-[#d8ff7a] shadow-[0_0_24px_-12px_rgba(201,247,91,0.7)]"
+                : "border-white/10 bg-white/[0.06] text-white/65 hover:bg-white/10 hover:text-white"
             )}
             aria-pressed={labels}
           >
@@ -1829,13 +1945,13 @@ export function Build3D({
           </button>
           <button
             onClick={() => resetViewRef.current()}
-            className="btn btn-sm border border-black/10 bg-white/80 text-slate-600 backdrop-blur-md hover:text-slate-900"
+            className="btn btn-sm border border-white/10 bg-white/[0.06] text-white/65 backdrop-blur-md hover:bg-white/10 hover:text-white"
           >
             Reset view
           </button>
           <button
             onClick={saveImage}
-            className="btn btn-sm border border-black/10 bg-white/80 text-slate-600 backdrop-blur-md hover:text-slate-900"
+            className="btn btn-sm border border-white/10 bg-white/[0.06] text-white/65 backdrop-blur-md hover:bg-white/10 hover:text-white"
           >
             <DownloadIcon className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">Save PNG</span>
