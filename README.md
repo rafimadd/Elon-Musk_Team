@@ -8,6 +8,8 @@ get instant socket/RAM/case/PSU compatibility checks, see a live power estimate,
 compare Tokopedia market prices, save builds to an account, and inspect the
 finished rig in an interactive 3D preview.
 
+**Live demo:** <https://rakitin-pc-builder.vercel.app>
+
 ![Rakitin landing page](docs/screenshots/landing.png)
 
 ## Highlights

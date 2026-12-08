@@ -6,6 +6,12 @@ follow the progression.
 
 ## [Unreleased]
 
+### Added
+
+- Public Vercel deployment at <https://rakitin-pc-builder.vercel.app>. The
+  serverless build stores the JSON demo database in writable temporary storage,
+  so user data resets when the function instance is recycled.
+
 ### Changed
 
 - 3D preview visual upgrade: dark studio backdrop, rounded case and part
