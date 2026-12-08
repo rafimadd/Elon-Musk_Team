@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { hashPassword } from "./password";
@@ -19,7 +20,13 @@ export interface Database {
   builds: SavedBuild[];
 }
 
-const DATA_DIR = path.join(process.cwd(), "data");
+// On serverless hosts (Vercel) the project folder is read-only. Use the
+// writable temp directory instead; the database is re-seeded from
+// data/seed.json on every cold start, which is fine for a public demo.
+const IS_SERVERLESS = Boolean(process.env.VERCEL);
+const DATA_DIR = IS_SERVERLESS
+  ? path.join(os.tmpdir(), "rakitin-data")
+  : path.join(process.cwd(), "data");
 const DB_PATH = path.join(DATA_DIR, "db.json");
 
 const globalForDb = globalThis as unknown as {
