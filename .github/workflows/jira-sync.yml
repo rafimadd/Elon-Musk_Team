@@ -1,0 +1,171 @@
+name: Jira Sync
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sha:
+        description: Commit SHA to sync (defaults to the latest commit)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  link-commits:
+    name: Link commits to Jira issues
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Link commits
+        env:
+          JIRA_BASE_URL: ${{ secrets.JIRA_BASE_URL }}
+          JIRA_USER_EMAIL: ${{ secrets.JIRA_USER_EMAIL }}
+          JIRA_API_TOKEN: ${{ secrets.JIRA_API_TOKEN }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.event.inputs.sha || github.sha }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          import re
+          import subprocess
+          import sys
+          import urllib.error
+          import urllib.request
+
+          base = os.environ["JIRA_BASE_URL"].rstrip("/")
+          email = os.environ["JIRA_USER_EMAIL"]
+          token = os.environ["JIRA_API_TOKEN"]
+          repo = os.environ["REPO"]
+          before = os.environ.get("BEFORE_SHA", "").strip()
+          after = os.environ["AFTER_SHA"].strip()
+
+          auth = base64.b64encode(f"{email}:{token}".encode()).decode()
+          headers = {
+              "Authorization": f"Basic {auth}",
+              "Accept": "application/json",
+              "Content-Type": "application/json",
+          }
+
+          def api(method, path, payload=None):
+              url = f"{base}{path}"
+              data = json.dumps(payload).encode() if payload is not None else None
+              req = urllib.request.Request(url, data=data, headers=headers, method=method)
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as resp:
+                      body = resp.read().decode()
+                      return resp.status, json.loads(body) if body else None
+              except urllib.error.HTTPError as exc:
+                  body = exc.read().decode()
+                  return exc.code, body
+
+          def commits():
+              if not before or set(before) == {"0"}:
+                  rev = f"{after}^"
+                  try:
+                      subprocess.check_output(["git", "rev-parse", rev], stderr=subprocess.DEVNULL)
+                      rev_range = f"{rev}..{after}"
+                  except subprocess.CalledProcessError:
+                      rev_range = after
+              else:
+                  rev_range = f"{before}..{after}"
+              raw = subprocess.check_output(
+                  ["git", "log", "--format=%H%x1f%s%x1f%b%x1e", rev_range],
+                  text=True,
+              )
+              for record in raw.split("\x1e"):
+                  record = record.strip("\n")
+                  if not record:
+                      continue
+                  parts = record.split("\x1f")
+                  if len(parts) >= 2:
+                      yield parts[0].strip(), parts[1].strip(), parts[2] if len(parts) > 2 else ""
+
+          linked = 0
+          for sha, subject, body in commits():
+              keys = sorted(set(re.findall(r"\bRAK-\d+\b", f"{subject}\n{body}", re.IGNORECASE)))
+              if not keys:
+                  continue
+              commit_url = f"https://github.com/{repo}/commit/{sha}"
+              short = sha[:7]
+              for key in keys:
+                  key = key.upper()
+                  status, issue = api("GET", f"/rest/api/3/issue/{key}?fields=summary")
+                  if status == 404:
+                      print(f"{key}: not found, skipped")
+                      continue
+                  if status >= 400:
+                      print(f"{key}: issue lookup failed ({status}): {issue}")
+                      sys.exit(1)
+                  status, links = api("GET", f"/rest/api/3/issue/{key}/remotelink")
+                  if status >= 400:
+                      print(f"{key}: remote-link lookup failed ({status}): {links}")
+                      sys.exit(1)
+                  if any((link.get("object") or {}).get("url") == commit_url for link in (links or [])):
+                      print(f"{key}: already linked to {short}")
+                      continue
+                  status, result = api(
+                      "POST",
+                      f"/rest/api/3/issue/{key}/remotelink",
+                      {
+                          "object": {
+                              "url": commit_url,
+                              "title": f"GitHub commit {short}: {subject}",
+                              "icon": {"url16x16": "https://github.com/favicon.ico"},
+                          }
+                      },
+                  )
+                  if status >= 400:
+                      print(f"{key}: remote-link create failed ({status}): {result}")
+                      sys.exit(1)
+                  comment = {
+                      "body": {
+                          "type": "doc",
+                          "version": 1,
+                          "content": [
+                              {
+                                  "type": "paragraph",
+                                  "content": [
+                                      {"type": "text", "text": "GitHub commit: "},
+                                      {
+                                          "type": "text",
+                                          "text": subject,
+                                          "marks": [{"type": "strong"}],
+                                      },
+                                      {"type": "text", "text": " ("},
+                                      {
+                                          "type": "text",
+                                          "text": short,
+                                          "marks": [
+                                              {
+                                                  "type": "link",
+                                                  "attrs": {"href": commit_url},
+                                              }
+                                          ],
+                                      },
+                                      {"type": "text", "text": ")"},
+                                  ],
+                              }
+                          ],
+                      }
+                  }
+                  status, result = api(
+                      "POST", f"/rest/api/3/issue/{key}/comment", comment
+                  )
+                  if status >= 400:
+                      print(f"{key}: comment create failed ({status}): {result}")
+                      sys.exit(1)
+                  linked += 1
+                  print(f"{key}: linked {short}")
+
+          print(f"Done. New issue links: {linked}")
+          PY
