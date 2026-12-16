@@ -24,6 +24,7 @@ import { SummaryPanel } from "./summary-panel";
 import { SaveBuildModal } from "./save-modal";
 import { CategoryIcon } from "@/components/category-icon";
 import { ToastViewport, useToasts } from "@/components/ui/toast";
+import { useConfirm } from "@/components/ui/confirm";
 import {
   AlertIcon,
   ArrowRight,
@@ -85,6 +86,7 @@ export function BuilderClient({
       (initialBuildName && initialBuildName !== "New Build")
   );
   const { toasts, push, dismiss } = useToasts();
+  const { confirm, dialog } = useConfirm();
 
   const byId = useMemo(() => new Map(components.map((component) => [component.id, component])), [
     components,
@@ -239,12 +241,15 @@ export function BuilderClient({
     push(`Preset ${preset.name} loaded.`, "success");
   }
 
-  function handleAutoBuild() {
-    if (
-      result.selectedCount > 0 &&
-      !window.confirm("Replace the current build with the cheapest automatic recommendation?")
-    ) {
-      return;
+  async function handleAutoBuild() {
+    if (result.selectedCount > 0) {
+      const confirmed = await confirm({
+        title: "Replace current build?",
+        description:
+          "The parts you selected will be replaced with the cheapest compatible automatic build.",
+        confirmLabel: "Replace build",
+      });
+      if (!confirmed) return;
     }
     const picked = autoBuild(components);
     if (Object.keys(picked).length === 0) {
@@ -263,9 +268,14 @@ export function BuilderClient({
     push("Automatic build assembled and compatible.", "success");
   }
 
-  function handleReset() {
-    if (result.selectedCount > 0 && !window.confirm("Clear all selected components?")) {
-      return;
+  async function handleReset() {
+    if (result.selectedCount > 0) {
+      const confirmed = await confirm({
+        title: "Clear all components?",
+        description: "All selected parts will be removed from the current build.",
+        confirmLabel: "Clear build",
+      });
+      if (!confirmed) return;
     }
     setSelectedIds({});
     setBuildName("New Build");
@@ -735,6 +745,7 @@ export function BuilderClient({
       />
 
       <ToastViewport toasts={toasts} dismiss={dismiss} />
+      {dialog}
     </div>
   );
 }

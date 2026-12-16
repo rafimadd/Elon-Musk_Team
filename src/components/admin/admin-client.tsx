@@ -8,6 +8,7 @@ import { formatIDR, formatNumber } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { CategoryIcon } from "@/components/category-icon";
 import { Modal } from "@/components/ui/modal";
+import { useConfirm } from "@/components/ui/confirm";
 import { ToastViewport, useToasts } from "@/components/ui/toast";
 import { TimeAgo } from "@/components/ui/time-ago";
 import {
@@ -123,6 +124,7 @@ export function AdminClient({
   const [bulkRefreshing, setBulkRefreshing] = useState(false);
   const [bulkProgress, setBulkProgress] = useState("");
   const { toasts, push, dismiss } = useToasts();
+  const { confirm, dialog } = useConfirm();
 
   const filtered = useMemo(() => {
     let list = components;
@@ -227,13 +229,13 @@ export function AdminClient({
   }
 
   async function remove(component: PcComponent) {
-    if (
-      !window.confirm(
-        `Remove “${component.name}” from the catalog? Saved builds are not affected.`
-      )
-    ) {
-      return;
-    }
+    const confirmed = await confirm({
+      title: "Remove component?",
+      description: `“${component.name}” will be removed from the catalog. Saved builds are not affected.`,
+      confirmLabel: "Remove component",
+      tone: "danger",
+    });
+    if (!confirmed) return;
     setDeletingId(component.id);
     try {
       const response = await fetch(`/api/components/${component.id}`, { method: "DELETE" });
@@ -298,13 +300,12 @@ export function AdminClient({
 
   async function refreshAll() {
     if (filtered.length === 0) return;
-    if (
-      !window.confirm(
-        `Refresh prices for ${filtered.length} components from the market? This may take a few minutes.`
-      )
-    ) {
-      return;
-    }
+    const confirmed = await confirm({
+      title: "Refresh all prices?",
+      description: `Refresh market prices for ${filtered.length} components? This may take a few minutes.`,
+      confirmLabel: "Refresh prices",
+    });
+    if (!confirmed) return;
     setBulkRefreshing(true);
     const ids = filtered.map((component) => component.id);
     let done = 0;
@@ -974,6 +975,7 @@ export function AdminClient({
       </Modal>
 
       <ToastViewport toasts={toasts} dismiss={dismiss} />
+      {dialog}
     </div>
   );
 }

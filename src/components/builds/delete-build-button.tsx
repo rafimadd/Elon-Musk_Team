@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { LoaderIcon, TrashIcon } from "@/components/icons";
+import { useConfirm } from "@/components/ui/confirm";
 
 export function DeleteBuildButton({
   id,
@@ -18,9 +19,16 @@ export function DeleteBuildButton({
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const { confirm, dialog } = useConfirm();
 
   async function remove() {
-    if (!window.confirm(`Delete build “${name}”? This action cannot be undone.`)) return;
+    const confirmed = await confirm({
+      title: "Delete build?",
+      description: `“${name}” will be permanently deleted. This action cannot be undone.`,
+      confirmLabel: "Delete build",
+      tone: "danger",
+    });
+    if (!confirmed) return;
     setLoading(true);
     setError("");
     try {
@@ -45,19 +53,23 @@ export function DeleteBuildButton({
           Delete build
         </button>
         {error && <p className="mt-1 text-[0.65rem] text-red-300">{error}</p>}
+        {dialog}
       </div>
     );
   }
 
   return (
-    <button
-      onClick={remove}
-      disabled={loading}
-      className="btn btn-ghost btn-icon h-8 w-8 text-white/40 hover:text-red-300"
-      aria-label={`Delete build ${name}`}
-      title="Delete build"
-    >
-      {loading ? <LoaderIcon className="h-3.5 w-3.5" /> : <TrashIcon className="h-3.5 w-3.5" />}
-    </button>
+    <>
+      <button
+        onClick={remove}
+        disabled={loading}
+        className="btn btn-ghost btn-icon h-8 w-8 text-white/40 hover:text-red-300"
+        aria-label={`Delete build ${name}`}
+        title="Delete build"
+      >
+        {loading ? <LoaderIcon className="h-3.5 w-3.5" /> : <TrashIcon className="h-3.5 w-3.5" />}
+      </button>
+      {dialog}
+    </>
   );
 }
