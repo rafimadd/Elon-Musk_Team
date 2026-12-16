@@ -1,7 +1,12 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { Category, PcComponent, PriceRefreshResult } from "@/lib/types";
+import type {
+  BuildPreset,
+  Category,
+  PcComponent,
+  PriceRefreshResult,
+} from "@/lib/types";
 import { CATEGORIES } from "@/lib/types";
 import { CATEGORY_ACCENT, CATEGORY_META, CATEGORY_ORDER, specSummary } from "@/lib/catalog-meta";
 import { formatIDR, formatNumber } from "@/lib/format";
@@ -20,6 +25,7 @@ import {
   PlusIcon,
   RefreshIcon,
   SearchIcon,
+  SparklesIcon,
   TrashIcon,
   ZapIcon,
 } from "@/components/icons";
@@ -76,6 +82,62 @@ const EMPTY_FORM: FormState = {
   igpu: false,
 };
 
+interface PresetFormState {
+  name: string;
+  eyebrow: string;
+  description: string;
+  useCase: string;
+  accent: string;
+  parts: Record<Category, string>;
+}
+
+const PRESET_ACCENTS = [
+  "#c9f75b",
+  "#64d8ff",
+  "#ffb84d",
+  "#b79cff",
+  "#ff7a9c",
+  "#a3e635",
+];
+
+const EMPTY_PRESET_PARTS: Record<Category, string> = {
+  CPU: "",
+  MOTHERBOARD: "",
+  RAM: "",
+  GPU: "",
+  STORAGE: "",
+  PSU: "",
+  CASE: "",
+  COOLER: "",
+};
+
+const EMPTY_PRESET_FORM: PresetFormState = {
+  name: "",
+  eyebrow: "Custom preset",
+  description: "",
+  useCase: "Custom configuration",
+  accent: "#c9f75b",
+  parts: EMPTY_PRESET_PARTS,
+};
+
+function toPresetForm(preset: BuildPreset, components: PcComponent[]): PresetFormState {
+  const parts = { ...EMPTY_PRESET_PARTS };
+  for (const category of CATEGORIES) {
+    const id = preset.parts[category];
+    if (id && components.some((component) => component.id === id && component.category === category)) {
+      parts[category] = id;
+    }
+  }
+  return {
+    name: preset.name,
+    eyebrow: preset.eyebrow,
+    description: preset.description,
+    useCase: preset.useCase,
+    accent: preset.accent,
+    parts,
+  };
+}
+
 function toForm(component: PcComponent): FormState {
   return {
     name: component.name,
@@ -106,12 +168,15 @@ function toForm(component: PcComponent): FormState {
 
 export function AdminClient({
   initialComponents,
+  initialPresets,
   adminName,
 }: {
   initialComponents: PcComponent[];
+  initialPresets: BuildPreset[];
   adminName: string;
 }) {
   const [components, setComponents] = useState(initialComponents);
+  const [presets, setPresets] = useState(initialPresets);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<Category | "ALL">("ALL");
   const [modalOpen, setModalOpen] = useState(false);
@@ -123,6 +188,15 @@ export function AdminClient({
   const [refreshingId, setRefreshingId] = useState<string | null>(null);
   const [bulkRefreshing, setBulkRefreshing] = useState(false);
   const [bulkProgress, setBulkProgress] = useState("");
+  const [presetModalOpen, setPresetModalOpen] = useState(false);
+  const [editingPreset, setEditingPreset] = useState<BuildPreset | null>(null);
+  const [presetForm, setPresetForm] = useState<PresetFormState>(() => ({
+    ...EMPTY_PRESET_FORM,
+    parts: { ...EMPTY_PRESET_PARTS },
+  }));
+  const [savingPreset, setSavingPreset] = useState(false);
+  const [presetFormError, setPresetFormError] = useState("");
+  const [deletingPresetId, setDeletingPresetId] = useState<string | null>(null);
   const { toasts, push, dismiss } = useToasts();
   const { confirm, dialog } = useConfirm();
 
@@ -142,8 +216,14 @@ export function AdminClient({
     });
   }, [components, category, query]);
 
+  const componentById = useMemo(
+    () => new Map(components.map((component) => [component.id, component])),
+    [components]
+  );
+
   const totalValue = components.reduce((sum, component) => sum + component.price, 0);
   const lowStock = components.filter((component) => component.stock <= 3).length;
+  const selectedPresetParts = Object.values(presetForm.parts).filter(Boolean).length;
   const latestUpdate = components
     .map((component) => component.priceUpdatedAt)
     .sort()
@@ -247,6 +327,113 @@ export function AdminClient({
       push(caught instanceof Error ? caught.message : "Failed to delete component.", "error");
     } finally {
       setDeletingId(null);
+    }
+  }
+
+  function presetParts(preset: BuildPreset): PcComponent[] {
+    return CATEGORY_ORDER.map((category) => {
+      const id = preset.parts[category];
+      return id ? componentById.get(id) : undefined;
+    }).filter((component): component is PcComponent => Boolean(component));
+  }
+
+  function openAddPreset() {
+    setEditingPreset(null);
+    setPresetForm({
+      ...EMPTY_PRESET_FORM,
+      parts: { ...EMPTY_PRESET_PARTS },
+    });
+    setPresetFormError("");
+    setPresetModalOpen(true);
+  }
+
+  function openEditPreset(preset: BuildPreset) {
+    setEditingPreset(preset);
+    setPresetForm(toPresetForm(preset, components));
+    setPresetFormError("");
+    setPresetModalOpen(true);
+  }
+
+  function setPresetField<K extends keyof Omit<PresetFormState, "parts">>(
+    key: K,
+    value: PresetFormState[K]
+  ) {
+    setPresetForm((current) => ({ ...current, [key]: value }));
+  }
+
+  function setPresetPart(category: Category, id: string) {
+    setPresetForm((current) => ({
+      ...current,
+      parts: { ...current.parts, [category]: id },
+    }));
+  }
+
+  async function submitPreset(event: React.FormEvent) {
+    event.preventDefault();
+    setPresetFormError("");
+    setSavingPreset(true);
+    try {
+      const parts: Partial<Record<Category, string>> = {};
+      for (const category of CATEGORIES) {
+        const id = presetForm.parts[category];
+        if (id) parts[category] = id;
+      }
+      const response = await fetch(
+        editingPreset ? `/api/presets/${editingPreset.id}` : "/api/presets",
+        {
+          method: editingPreset ? "PATCH" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: presetForm.name,
+            eyebrow: presetForm.eyebrow,
+            description: presetForm.description,
+            useCase: presetForm.useCase,
+            accent: presetForm.accent,
+            parts,
+          }),
+        }
+      );
+      const data = (await response.json().catch(() => ({}))) as {
+        preset?: BuildPreset;
+        error?: string;
+      };
+      if (!response.ok || !data.preset) {
+        throw new Error(data.error ?? "Failed to save preset.");
+      }
+      const saved = data.preset;
+      setPresets((current) =>
+        editingPreset
+          ? current.map((preset) => (preset.id === saved.id ? saved : preset))
+          : [...current, saved]
+      );
+      setPresetModalOpen(false);
+      push(editingPreset ? "Preset updated." : "New preset added.", "success");
+    } catch (caught) {
+      setPresetFormError(caught instanceof Error ? caught.message : "Failed to save preset.");
+    } finally {
+      setSavingPreset(false);
+    }
+  }
+
+  async function removePreset(preset: BuildPreset) {
+    const confirmed = await confirm({
+      title: "Remove preset?",
+      description: `“${preset.name}” will be removed from the landing page and the builder dropdown. Saved builds are not affected.`,
+      confirmLabel: "Remove preset",
+      tone: "danger",
+    });
+    if (!confirmed) return;
+    setDeletingPresetId(preset.id);
+    try {
+      const response = await fetch(`/api/presets/${preset.id}`, { method: "DELETE" });
+      const data = (await response.json().catch(() => ({}))) as { error?: string };
+      if (!response.ok) throw new Error(data.error ?? "Failed to delete preset.");
+      setPresets((current) => current.filter((item) => item.id !== preset.id));
+      push("Preset deleted.", "success");
+    } catch (caught) {
+      push(caught instanceof Error ? caught.message : "Failed to delete preset.", "error");
+    } finally {
+      setDeletingPresetId(null);
     }
   }
 
@@ -367,15 +554,15 @@ export function AdminClient({
           </nav>
           <div className="mt-3 flex flex-wrap items-center gap-3">
             <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">
-              Component <span className="text-gradient">catalog</span>
+              Build <span className="text-gradient">catalog</span>
             </h1>
             <span className="chip chip-lime">
               <span className="status-dot h-1.5 w-1.5" /> admin
             </span>
           </div>
           <p className="mt-2 max-w-2xl text-sm leading-relaxed text-white/45">
-            Hi {adminName.split(" ")[0]}. Manage components, stock, and market prices. Changes
-            appear in the builder immediately.
+            Hi {adminName.split(" ")[0]}. Manage components, stock, market prices, and build
+            presets. Changes appear in the builder immediately.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2">
@@ -396,7 +583,7 @@ export function AdminClient({
         </div>
       </div>
 
-      <div className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-8 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
         {[
           {
             label: "Total components",
@@ -404,6 +591,13 @@ export function AdminClient({
             detail: `${CATEGORIES.length} categories`,
             icon: PackageIcon,
             accent: "#c9f75b",
+          },
+          {
+            label: "Build presets",
+            value: formatNumber(presets.length),
+            detail: "ready-made builds",
+            icon: SparklesIcon,
+            accent: "#a3e635",
           },
           {
             label: "Catalog value",
@@ -446,6 +640,134 @@ export function AdminClient({
           </div>
         ))}
       </div>
+
+      <section className="mt-8">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="eyebrow">
+              <span className="h-px w-6 bg-lime/60" />
+              Build presets
+            </p>
+            <h2 className="mt-2 font-display text-2xl font-bold tracking-tight">
+              Ready-made <span className="text-gradient">starting points.</span>
+            </h2>
+            <p className="mt-1.5 max-w-xl text-[0.78rem] leading-relaxed text-white/40">
+              Bundle components into a preset. Published presets appear on the landing page and in
+              the builder&apos;s preset menu.
+            </p>
+          </div>
+          <button onClick={openAddPreset} className="btn btn-ghost self-start">
+            <PlusIcon className="h-4 w-4" /> Add preset
+          </button>
+        </div>
+
+        <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+          {presets.map((preset) => {
+            const parts = presetParts(preset);
+            const total = parts.reduce((sum, component) => sum + component.price, 0);
+            return (
+              <article
+                key={preset.id}
+                className="card card-spotlight relative flex flex-col overflow-hidden p-4"
+              >
+                <span
+                  className="absolute inset-x-0 top-0 h-px"
+                  style={{
+                    background: `linear-gradient(90deg, transparent, ${preset.accent}, transparent)`,
+                  }}
+                />
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="h-1.5 w-1.5 shrink-0 rounded-full"
+                        style={{ background: preset.accent, boxShadow: `0 0 10px ${preset.accent}` }}
+                      />
+                      <span className="truncate font-mono text-[0.55rem] uppercase tracking-[0.16em] text-white/35">
+                        {preset.eyebrow}
+                      </span>
+                    </div>
+                    <h3 className="mt-1.5 truncate font-display text-base font-semibold">
+                      {preset.name}
+                    </h3>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1">
+                    <button
+                      onClick={() => openEditPreset(preset)}
+                      className="btn btn-ghost btn-icon h-7 w-7"
+                      aria-label={`Edit preset ${preset.name}`}
+                      title="Edit preset"
+                    >
+                      <PencilIcon className="h-3 w-3" />
+                    </button>
+                    <button
+                      onClick={() => removePreset(preset)}
+                      disabled={deletingPresetId === preset.id}
+                      className="btn btn-ghost btn-icon h-7 w-7 text-white/40 hover:text-red-300"
+                      aria-label={`Delete preset ${preset.name}`}
+                      title="Delete preset"
+                    >
+                      {deletingPresetId === preset.id ? (
+                        <LoaderIcon className="h-3 w-3" />
+                      ) : (
+                        <TrashIcon className="h-3 w-3" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                <p className="mt-2 line-clamp-2 min-h-[2.1rem] text-[0.7rem] leading-relaxed text-white/40">
+                  {preset.description}
+                </p>
+
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {parts.slice(0, 4).map((component) => (
+                    <span
+                      key={component.id}
+                      className="chip max-w-[150px] !py-1 text-[0.58rem]"
+                    >
+                      <CategoryIcon
+                        category={component.category}
+                        className="h-2.5 w-2.5 text-white/40"
+                      />
+                      <span className="truncate">
+                        {component.name.split(" ").slice(0, 2).join(" ")}
+                      </span>
+                    </span>
+                  ))}
+                  {parts.length > 4 && (
+                    <span className="chip !py-1 text-[0.58rem]">+{parts.length - 4}</span>
+                  )}
+                  {parts.length === 0 && (
+                    <span className="text-[0.62rem] text-amber-300/70">
+                      No valid components selected
+                    </span>
+                  )}
+                </div>
+
+                <div className="mt-auto flex items-center justify-between border-t border-white/[0.06] pt-2.5">
+                  <span className="font-mono text-[0.55rem] uppercase tracking-wider text-white/25">
+                    {parts.length}/8 components
+                  </span>
+                  <span className="font-mono text-[0.65rem] text-white/55">
+                    {formatIDR(total)}
+                  </span>
+                </div>
+              </article>
+            );
+          })}
+
+          {presets.length === 0 && (
+            <div className="card col-span-full px-6 py-10 text-center">
+              <SparklesIcon className="mx-auto h-7 w-7 text-white/20" />
+              <p className="mt-2 text-sm text-white/50">No presets yet.</p>
+              <p className="mt-1 text-[0.7rem] text-white/30">
+                Create one to give visitors a ready-made build.
+              </p>
+            </div>
+          )}
+        </div>
+      </section>
 
       <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center">
         <div className="relative flex-1">
@@ -969,6 +1291,191 @@ export function AdminClient({
             <div className="flex items-start gap-2 rounded-xl border border-red-400/20 bg-red-400/[0.06] px-3.5 py-3 text-xs leading-relaxed text-red-200/90">
               <AlertIcon className="mt-0.5 h-4 w-4 shrink-0" />
               {formError}
+            </div>
+          )}
+        </form>
+      </Modal>
+
+      <Modal
+        open={presetModalOpen}
+        onClose={() => setPresetModalOpen(false)}
+        title={editingPreset ? "Edit preset" : "Add preset"}
+        description={
+          editingPreset
+            ? "Update the bundle shown on the landing page and in the builder."
+            : "Choose a name and a component for each category you want to include."
+        }
+        size="lg"
+        footer={
+          <>
+            <button onClick={() => setPresetModalOpen(false)} className="btn btn-ghost btn-sm">
+              Cancel
+            </button>
+            <button
+              type="submit"
+              form="preset-form"
+              disabled={savingPreset}
+              className="btn btn-primary btn-sm"
+            >
+              {savingPreset ? (
+                <LoaderIcon className="h-3.5 w-3.5" />
+              ) : (
+                <CheckCircleIcon className="h-3.5 w-3.5" />
+              )}
+              {savingPreset ? "Saving…" : editingPreset ? "Save changes" : "Add preset"}
+            </button>
+          </>
+        }
+      >
+        <form id="preset-form" onSubmit={submitPreset} className="space-y-5">
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="sm:col-span-2">
+              <label htmlFor="preset-name" className="label">
+                Preset name
+              </label>
+              <input
+                id="preset-name"
+                value={presetForm.name}
+                onChange={(event) => setPresetField("name", event.target.value)}
+                className="input"
+                placeholder="Example: 1440p Sweet Spot"
+                minLength={2}
+                maxLength={60}
+                required
+              />
+            </div>
+            <div>
+              <label htmlFor="preset-eyebrow" className="label">
+                Badge / eyebrow
+              </label>
+              <input
+                id="preset-eyebrow"
+                value={presetForm.eyebrow}
+                onChange={(event) => setPresetField("eyebrow", event.target.value)}
+                className="input"
+                placeholder="Best value"
+                maxLength={40}
+              />
+            </div>
+            <div>
+              <label htmlFor="preset-usecase" className="label">
+                Use case
+              </label>
+              <input
+                id="preset-usecase"
+                value={presetForm.useCase}
+                onChange={(event) => setPresetField("useCase", event.target.value)}
+                className="input"
+                placeholder="1440p gaming · streaming"
+                maxLength={80}
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="preset-description" className="label">
+                Description
+              </label>
+              <textarea
+                id="preset-description"
+                value={presetForm.description}
+                onChange={(event) => setPresetField("description", event.target.value)}
+                className="textarea min-h-20"
+                placeholder="A short pitch for this build."
+                minLength={10}
+                maxLength={280}
+                required
+              />
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="preset-accent" className="label">
+                Accent color
+              </label>
+              <div className="flex flex-wrap items-center gap-2">
+                <input
+                  id="preset-accent"
+                  type="color"
+                  value={
+                    /^#[0-9a-f]{6}$/i.test(presetForm.accent)
+                      ? presetForm.accent
+                      : "#c9f75b"
+                  }
+                  onChange={(event) => setPresetField("accent", event.target.value)}
+                  className="h-10 w-14 cursor-pointer rounded-lg border border-white/10 bg-transparent p-1"
+                  aria-label="Custom accent color"
+                />
+                <code className="rounded-lg border border-white/[0.08] bg-white/[0.02] px-2.5 py-2 font-mono text-[0.68rem] uppercase text-white/55">
+                  {presetForm.accent}
+                </code>
+                <div className="flex flex-wrap gap-1.5">
+                  {PRESET_ACCENTS.map((color) => (
+                    <button
+                      key={color}
+                      type="button"
+                      onClick={() => setPresetField("accent", color)}
+                      className={cn(
+                        "h-7 w-7 rounded-full border-2 transition",
+                        presetForm.accent.toLowerCase() === color
+                          ? "scale-110 border-white"
+                          : "border-transparent hover:scale-105"
+                      )}
+                      style={{ background: color }}
+                      aria-label={`Use accent ${color}`}
+                      title={color}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div className="flex items-center justify-between gap-3">
+              <span className="label !mb-0">Components</span>
+              <span className="chip chip-lime !py-0.5 !text-[0.58rem]">
+                {selectedPresetParts}/8 selected
+              </span>
+            </div>
+            <p className="mt-1 text-[0.62rem] leading-relaxed text-white/25">
+              Pick one component per category. Optional parts can be left empty.
+            </p>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {CATEGORY_ORDER.map((category) => {
+                const options = components
+                  .filter((component) => component.category === category)
+                  .sort((a, b) => a.name.localeCompare(b.name));
+                return (
+                  <div key={category}>
+                    <label
+                      htmlFor={`preset-part-${category}`}
+                      className="label flex items-center gap-1.5"
+                    >
+                      <span style={{ color: CATEGORY_ACCENT[category] }}>
+                        <CategoryIcon category={category} className="h-3.5 w-3.5" />
+                      </span>
+                      {CATEGORY_META[category].label}
+                    </label>
+                    <select
+                      id={`preset-part-${category}`}
+                      value={presetForm.parts[category]}
+                      onChange={(event) => setPresetPart(category, event.target.value)}
+                      className="select"
+                    >
+                      <option value="">Not included</option>
+                      {options.map((component) => (
+                        <option key={component.id} value={component.id}>
+                          {component.name} — {formatIDR(component.price)}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          {presetFormError && (
+            <div className="flex items-start gap-2 rounded-xl border border-red-400/20 bg-red-400/[0.06] px-3.5 py-3 text-xs leading-relaxed text-red-200/90">
+              <AlertIcon className="mt-0.5 h-4 w-4 shrink-0" />
+              {presetFormError}
             </div>
           )}
         </form>

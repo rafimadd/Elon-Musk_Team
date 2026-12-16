@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
+import { getComponents, getPresets } from "@/lib/db";
 import { AuthForm } from "@/components/auth/auth-form";
 import { Logo } from "@/components/logo";
 import { CheckCircleIcon, CpuIcon, ShieldIcon, ZapIcon } from "@/components/icons";
@@ -23,6 +24,7 @@ export default async function LoginPage({
   if (user) redirect(params.next && params.next.startsWith("/") ? params.next : "/builds");
 
   const next = params.next && params.next.startsWith("/") ? params.next : "/builder";
+  const [components, presets] = await Promise.all([getComponents(), getPresets()]);
 
   return (
     <div className="container-page grid min-h-[calc(100vh-68px)] items-center gap-16 py-12 lg:grid-cols-2">
@@ -79,9 +81,9 @@ export default async function LoginPage({
 
             <div className="mt-6 grid grid-cols-3 gap-2">
               {[
-                ["240", "components"],
+                [String(components.length), "components"],
                 ["8", "categories"],
-                ["6", "presets"],
+                [String(presets.length), "presets"],
               ].map(([value, label]) => (
                 <div
                   key={label}

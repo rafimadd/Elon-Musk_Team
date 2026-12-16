@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
-import { getComponents } from "@/lib/db";
+import { getComponents, getPresets } from "@/lib/db";
 import { AdminClient } from "@/components/admin/admin-client";
 import Link from "next/link";
 import { LockIcon } from "@/components/icons";
@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Admin",
-  description: "Manage the Rakitin component catalog and market prices.",
+  description: "Manage the Rakitin component catalog, build presets, and market prices.",
 };
 
 export default async function AdminPage() {
@@ -42,6 +42,12 @@ export default async function AdminPage() {
     );
   }
 
-  const components = await getComponents();
-  return <AdminClient initialComponents={components} adminName={user.name} />;
+  const [components, presets] = await Promise.all([getComponents(), getPresets()]);
+  return (
+    <AdminClient
+      initialComponents={components}
+      initialPresets={presets}
+      adminName={user.name}
+    />
+  );
 }

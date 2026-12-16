@@ -4,6 +4,7 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type {
+  BuildPreset,
   Category,
   PcComponent,
   PriceRefreshResult,
@@ -15,7 +16,7 @@ import {
   CATEGORY_ORDER,
 } from "@/lib/catalog-meta";
 import { autoBuild, evaluate, quickCheck, type SelectedMap } from "@/lib/compatibility";
-import { getPreset, PRESETS, resolvePreset } from "@/lib/presets";
+import { resolvePreset } from "@/lib/presets";
 import { formatIDR } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import { CategoryRail } from "./category-rail";
@@ -49,6 +50,7 @@ type SortMode = "recommended" | "price-asc" | "price-desc" | "name";
 
 export function BuilderClient({
   initialComponents,
+  initialPresets,
   initialSelectedIds,
   initialCategory,
   initialBuildName,
@@ -57,6 +59,7 @@ export function BuilderClient({
   user,
 }: {
   initialComponents: PcComponent[];
+  initialPresets: BuildPreset[];
   initialSelectedIds: Partial<Record<Category, string>>;
   initialCategory: Category;
   initialBuildName: string;
@@ -224,7 +227,7 @@ export function BuilderClient({
   }
 
   function applyPreset(id: string) {
-    const preset = getPreset(id);
+    const preset = initialPresets.find((item) => item.id === id);
     if (!preset) return;
     const resolved = resolvePreset(preset, components);
     const ids: Partial<Record<Category, string>> = {};
@@ -461,7 +464,7 @@ export function BuilderClient({
                 aria-label="Load a build preset"
               >
                 <option value="">Load preset…</option>
-                {PRESETS.map((preset) => (
+                {initialPresets.map((preset) => (
                   <option key={preset.id} value={preset.id}>
                     {preset.name}
                   </option>

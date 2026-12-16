@@ -49,6 +49,16 @@ export interface PcComponent {
   priceHistory?: PricePoint[];
 }
 
+export interface BuildPreset {
+  id: string;
+  name: string;
+  eyebrow: string;
+  description: string;
+  useCase: string;
+  accent: string;
+  parts: Partial<Record<Category, string>>;
+}
+
 export interface PublicUser {
   id: string;
   name: string;

@@ -5,7 +5,9 @@ import { randomUUID } from "node:crypto";
 import { get as getBlob, put as putBlob } from "@vercel/blob";
 import { hashPassword } from "./password";
 import { SEED_COMPONENTS } from "./catalog";
+import { DEFAULT_PRESETS } from "./presets";
 import type {
+  BuildPreset,
   DbUser,
   PcComponent,
   PublicUser,
@@ -19,6 +21,7 @@ export interface Database {
   users: DbUser[];
   components: PcComponent[];
   builds: SavedBuild[];
+  presets: BuildPreset[];
 }
 
 // The project folder is read-only on Vercel, and each serverless function
@@ -63,6 +66,13 @@ function seedUsers(): DbUser[] {
   ];
 }
 
+function seedPresets(): BuildPreset[] {
+  return DEFAULT_PRESETS.map((preset) => ({
+    ...preset,
+    parts: { ...preset.parts },
+  }));
+}
+
 function createInitialDb(): Database {
   return {
     version: 1,
@@ -70,6 +80,7 @@ function createInitialDb(): Database {
     users: seedUsers(),
     components: SEED_COMPONENTS.map((component) => ({ ...component })),
     builds: [],
+    presets: seedPresets(),
   };
 }
 
@@ -109,14 +120,25 @@ async function writeDbBlob(db: Database): Promise<void> {
 }
 
 export async function readDb(): Promise<Database> {
+  let db: Database;
   if (USE_BLOB) {
     const existing = await readDbBlob();
-    if (existing) return existing;
-    const initial = createInitialDb();
-    await writeDbBlob(initial);
-    return initial;
+    if (!existing) {
+      const initial = createInitialDb();
+      await writeDbBlob(initial);
+      return initial;
+    }
+    db = existing;
+  } else {
+    db = readDbFile();
   }
-  return readDbFile();
+
+  // Databases created before presets became editable need the seed presets.
+  if (!Array.isArray(db.presets)) {
+    db = { ...db, presets: seedPresets() };
+    await writeDb(db);
+  }
+  return db;
 }
 
 export async function writeDb(db: Database): Promise<void> {
@@ -302,6 +324,60 @@ export async function deleteComponent(id: string): Promise<boolean> {
     const index = db.components.findIndex((component) => component.id === id);
     if (index === -1) return false;
     db.components.splice(index, 1);
+    return true;
+  });
+}
+
+export async function getPresets(): Promise<BuildPreset[]> {
+  return (await readDb()).presets;
+}
+
+export async function getPresetById(id: string): Promise<BuildPreset | undefined> {
+  return (await readDb()).presets.find((preset) => preset.id === id);
+}
+
+export async function addPreset(input: Omit<BuildPreset, "id">): Promise<BuildPreset> {
+  return mutateDb((db) => {
+    const name = input.name.trim();
+    if (db.presets.some((preset) => preset.name.toLowerCase() === name.toLowerCase())) {
+      throw new Error("PRESET_NAME_EXISTS");
+    }
+    const created: BuildPreset = {
+      ...input,
+      id: `preset-${randomUUID().slice(0, 8)}`,
+      name,
+      parts: { ...input.parts },
+    };
+    db.presets.push(created);
+    return created;
+  });
+}
+
+export async function updatePreset(
+  id: string,
+  input: Omit<BuildPreset, "id">
+): Promise<BuildPreset | undefined> {
+  return mutateDb((db) => {
+    const preset = db.presets.find((item) => item.id === id);
+    if (!preset) return undefined;
+    const name = input.name.trim();
+    if (
+      db.presets.some(
+        (item) => item.id !== id && item.name.toLowerCase() === name.toLowerCase()
+      )
+    ) {
+      throw new Error("PRESET_NAME_EXISTS");
+    }
+    Object.assign(preset, input, { id: preset.id, name, parts: { ...input.parts } });
+    return preset;
+  });
+}
+
+export async function deletePreset(id: string): Promise<boolean> {
+  return mutateDb((db) => {
+    const index = db.presets.findIndex((preset) => preset.id === id);
+    if (index === -1) return false;
+    db.presets.splice(index, 1);
     return true;
   });
 }

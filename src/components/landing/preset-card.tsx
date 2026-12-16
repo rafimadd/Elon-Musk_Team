@@ -1,5 +1,5 @@
 import Link from "next/link";
-import type { BuildPreset } from "@/lib/presets";
+import type { BuildPreset } from "@/lib/types";
 import { formatIDR } from "@/lib/format";
 import { ArrowRight, CheckIcon, ZapIcon } from "@/components/icons";
 import { CategoryIcon } from "@/components/category-icon";

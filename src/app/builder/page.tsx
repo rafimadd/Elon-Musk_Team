@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { getComponents, getBuildById } from "@/lib/db";
+import { getComponents, getBuildById, getPresets } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
-import { getPreset, resolvePreset } from "@/lib/presets";
+import { resolvePreset } from "@/lib/presets";
 import { CATEGORY_ORDER } from "@/lib/catalog-meta";
 import { CATEGORIES, type Category } from "@/lib/types";
 import { BuilderClient } from "@/components/builder/builder-client";
@@ -22,7 +22,7 @@ type SearchParams = Promise<{
 
 export default async function BuilderPage({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
-  const components = await getComponents();
+  const [components, presets] = await Promise.all([getComponents(), getPresets()]);
   const user = await getCurrentUser();
   const byId = new Map(components.map((component) => [component.id, component]));
 
@@ -43,7 +43,7 @@ export default async function BuilderPage({ searchParams }: { searchParams: Sear
       ).join("|")}::${build.name.trim()}`;
     }
   } else if (params.preset) {
-    const preset = getPreset(params.preset);
+    const preset = presets.find((item) => item.id === params.preset);
     if (preset) {
       const resolved = resolvePreset(preset, components);
       for (const [category, component] of Object.entries(resolved)) {
@@ -61,6 +61,7 @@ export default async function BuilderPage({ searchParams }: { searchParams: Sear
   return (
     <BuilderClient
       initialComponents={components}
+      initialPresets={presets}
       initialSelectedIds={selectedIds}
       initialCategory={initialCategory}
       initialBuildName={buildName}

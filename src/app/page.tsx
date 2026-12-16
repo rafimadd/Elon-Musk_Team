@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { getComponents } from "@/lib/db";
-import { PRESETS, resolvePreset } from "@/lib/presets";
+import { getComponents, getPresets } from "@/lib/db";
+import { resolvePreset } from "@/lib/presets";
+import type { BuildPreset } from "@/lib/types";
 import { evaluate } from "@/lib/compatibility";
 import { CATEGORY_ORDER } from "@/lib/catalog-meta";
 import { formatCompactIDR, formatDate, formatIDR } from "@/lib/format";
@@ -21,7 +22,7 @@ import {
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
-  const components = await getComponents();
+  const [components, allPresets] = await Promise.all([getComponents(), getPresets()]);
   const brands = [...new Set(components.map((component) => component.brand))].sort();
 
   const categoryStats = CATEGORY_ORDER.map((category) => {
@@ -33,10 +34,15 @@ export default async function HomePage() {
     };
   });
 
-  const showcaseBuilds: ShowcaseBuild[] = ["budget-1080p", "sweet-spot-1440p", "flagship-4k"]
-    .map((id) => PRESETS.find((preset) => preset.id === id))
-    .filter((preset): preset is (typeof PRESETS)[number] => Boolean(preset))
-    .map((preset) => {
+  const showcaseIds = ["budget-1080p", "sweet-spot-1440p", "flagship-4k"];
+  const showcasePresets = [
+    ...showcaseIds
+      .map((id) => allPresets.find((preset) => preset.id === id))
+      .filter((preset): preset is BuildPreset => Boolean(preset)),
+    ...allPresets.filter((preset) => !showcaseIds.includes(preset.id)),
+  ].slice(0, 3);
+
+  const showcaseBuilds: ShowcaseBuild[] = showcasePresets.map((preset) => {
       const selected = resolvePreset(preset, components);
       const result = evaluate(selected);
       return {
@@ -56,7 +62,7 @@ export default async function HomePage() {
       };
     });
 
-  const presets = PRESETS.map((preset) => {
+  const presetCards = allPresets.map((preset) => {
     const selected = resolvePreset(preset, components);
     const result = evaluate(selected);
     return {
@@ -68,6 +74,10 @@ export default async function HomePage() {
         .map((component) => ({ category: component!.category, name: component!.name })),
     };
   });
+
+  const samplePreset =
+    presetCards.find(({ preset }) => preset.id === "flagship-4k") ??
+    presetCards[presetCards.length - 1];
 
   const latestUpdate = components
     .map((component) => component.priceUpdatedAt)
@@ -123,7 +133,7 @@ export default async function HomePage() {
               </div>
 
               <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[0.68rem] text-white/35">
-                {["Free to use", "No sign-up to start", "240 parts ready"].map((item) => (
+                {["Free to use", "No sign-up to start", `${components.length} parts ready`].map((item) => (
                   <span key={item} className="inline-flex items-center gap-1.5">
                     <CheckCircleIcon className="h-3 w-3 text-lime/70" />
                     {item}
@@ -289,14 +299,18 @@ export default async function HomePage() {
             </span>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {presets.map(({ preset, total, power, parts }) => (
+            {presetCards.map(({ preset, total, power, parts }, index) => (
               <PresetCard
                 key={preset.id}
                 preset={preset}
                 total={total}
                 power={power}
                 parts={parts}
-                featured={preset.id === "sweet-spot-1440p"}
+                featured={
+                  preset.id === "sweet-spot-1440p" ||
+                  (index === 0 &&
+                    !allPresets.some((item) => item.id === "sweet-spot-1440p"))
+                }
               />
             ))}
           </div>
@@ -392,11 +406,11 @@ export default async function HomePage() {
             <div className="relative mt-5 flex items-center justify-between overflow-hidden rounded-xl border border-lime/15 bg-lime/[0.06] px-4 py-3">
               <span className="text-xs text-white/60">Estimated total</span>
               <span className="font-display text-lg font-bold text-lime drop-shadow-[0_0_12px_rgba(201,247,91,0.35)]">
-                {formatIDR(presets[4]?.total ?? 0)}
+                {formatIDR(samplePreset?.total ?? 0)}
               </span>
             </div>
             <p className="relative mt-3 text-center text-[0.65rem] text-white/30">
-              Sample check for the Flagship 4K preset
+              Sample check for the {samplePreset?.preset.name ?? "Flagship 4K"} preset
             </p>
           </div>
         </div>
@@ -424,7 +438,7 @@ export default async function HomePage() {
                   <CheckCircleIcon className="h-3 w-3 text-lime/70" /> {components.length} components
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <CheckCircleIcon className="h-3 w-3 text-lime/70" /> {PRESETS.length} presets
+                  <CheckCircleIcon className="h-3 w-3 text-lime/70" /> {allPresets.length} presets
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <CheckCircleIcon className="h-3 w-3 text-lime/70" /> Zero compatibility surprises

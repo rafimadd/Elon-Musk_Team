@@ -1,17 +1,7 @@
 import { evaluate, type SelectedMap } from "./compatibility";
-import type { Category, PcComponent } from "./types";
+import type { BuildPreset, Category, PcComponent } from "./types";
 
-export interface BuildPreset {
-  id: string;
-  name: string;
-  eyebrow: string;
-  description: string;
-  useCase: string;
-  accent: string;
-  parts: Partial<Record<Category, string>>;
-}
-
-export const PRESETS: BuildPreset[] = [
+export const DEFAULT_PRESETS: BuildPreset[] = [
   {
     id: "budget-1080p",
     name: "Starter 1080p",
@@ -143,8 +133,4 @@ export function resolvePreset(
 
 export function presetTotal(preset: BuildPreset, components: PcComponent[]): number {
   return evaluate(resolvePreset(preset, components)).totalPrice;
-}
-
-export function getPreset(id: string): BuildPreset | undefined {
-  return PRESETS.find((preset) => preset.id === id);
 }
