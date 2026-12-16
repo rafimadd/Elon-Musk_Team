@@ -2,6 +2,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
+import { get as getBlob, put as putBlob } from "@vercel/blob";
 import { hashPassword } from "./password";
 import { SEED_COMPONENTS } from "./catalog";
 import type {
@@ -20,9 +21,16 @@ export interface Database {
   builds: SavedBuild[];
 }
 
-// On serverless hosts (Vercel) the project folder is read-only. Use the
-// writable temp directory instead; the database is re-seeded from
-// data/seed.json on every cold start, which is fine for a public demo.
+// The project folder is read-only on Vercel, and each serverless function
+// instance has its own ephemeral temp directory. Persist the database in
+// Vercel Blob instead so every instance sees the same data. Local development
+// keeps using data/db.json.
+const USE_BLOB = Boolean(
+  process.env.VERCEL &&
+    (process.env.BLOB_STORE_ID || process.env.BLOB_READ_WRITE_TOKEN)
+);
+const BLOB_PATHNAME = "rakitin/db.json";
+
 const IS_SERVERLESS = Boolean(process.env.VERCEL);
 const DATA_DIR = IS_SERVERLESS
   ? path.join(os.tmpdir(), "rakitin-data")
@@ -67,40 +75,76 @@ function createInitialDb(): Database {
 
 function ensureDbFile(): void {
   if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
-  if (!fs.existsSync(DB_PATH)) writeDb(createInitialDb());
+  if (!fs.existsSync(DB_PATH)) writeDbFile(createInitialDb());
 }
 
-export function readDb(): Database {
+function readDbFile(): Database {
   ensureDbFile();
   const raw = fs.readFileSync(DB_PATH, "utf8");
   return JSON.parse(raw) as Database;
 }
 
-export function writeDb(db: Database): void {
+function writeDbFile(db: Database): void {
   if (!fs.existsSync(DATA_DIR)) fs.mkdirSync(DATA_DIR, { recursive: true });
   const tmp = `${DB_PATH}.${process.pid}.tmp`;
   fs.writeFileSync(tmp, JSON.stringify(db, null, 2) + "\n");
   fs.renameSync(tmp, DB_PATH);
 }
 
-export function mutateDb<T>(mutator: (db: Database) => T | Promise<T>): Promise<T> {
+async function readDbBlob(): Promise<Database | null> {
+  const blob = await getBlob(BLOB_PATHNAME, { access: "private", useCache: false });
+  if (!blob || blob.statusCode !== 200 || !blob.stream) return null;
+  const raw = await new Response(blob.stream).text();
+  return JSON.parse(raw) as Database;
+}
+
+async function writeDbBlob(db: Database): Promise<void> {
+  await putBlob(BLOB_PATHNAME, JSON.stringify(db), {
+    access: "private",
+    addRandomSuffix: false,
+    allowOverwrite: true,
+    contentType: "application/json",
+    cacheControlMaxAge: 60,
+  });
+}
+
+export async function readDb(): Promise<Database> {
+  if (USE_BLOB) {
+    const existing = await readDbBlob();
+    if (existing) return existing;
+    const initial = createInitialDb();
+    await writeDbBlob(initial);
+    return initial;
+  }
+  return readDbFile();
+}
+
+export async function writeDb(db: Database): Promise<void> {
+  if (USE_BLOB) {
+    await writeDbBlob(db);
+    return;
+  }
+  writeDbFile(db);
+}
+
+export async function mutateDb<T>(mutator: (db: Database) => T | Promise<T>): Promise<T> {
   const previous = globalForDb.__rakitinQueue ?? Promise.resolve();
   const next = previous.then(async () => {
-    const db = readDb();
+    const db = await readDb();
     const result = await mutator(db);
-    writeDb(db);
+    await writeDb(db);
     return result;
   });
   globalForDb.__rakitinQueue = next.catch(() => undefined);
   return next;
 }
 
-export function getComponents(): PcComponent[] {
-  return readDb().components;
+export async function getComponents(): Promise<PcComponent[]> {
+  return (await readDb()).components;
 }
 
-export function getComponent(id: string): PcComponent | undefined {
-  return readDb().components.find((component) => component.id === id);
+export async function getComponent(id: string): Promise<PcComponent | undefined> {
+  return (await readDb()).components.find((component) => component.id === id);
 }
 
 export function toPublicUser(user: DbUser): PublicUser {
@@ -109,22 +153,24 @@ export function toPublicUser(user: DbUser): PublicUser {
   return publicUser;
 }
 
-export function findUserByEmail(email: string): DbUser | undefined {
-  return readDb().users.find((user) => user.email.toLowerCase() === email.toLowerCase());
+export async function findUserByEmail(email: string): Promise<DbUser | undefined> {
+  return (await readDb()).users.find(
+    (user) => user.email.toLowerCase() === email.toLowerCase()
+  );
 }
 
-export function findUserById(id: string): DbUser | undefined {
-  return readDb().users.find((user) => user.id === id);
+export async function findUserById(id: string): Promise<DbUser | undefined> {
+  return (await readDb()).users.find((user) => user.id === id);
 }
 
-export function listBuildsForUser(userId: string): SavedBuild[] {
-  return readDb()
+export async function listBuildsForUser(userId: string): Promise<SavedBuild[]> {
+  return (await readDb())
     .builds.filter((build) => build.userId === userId)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
 }
 
-export function getBuildById(id: string): SavedBuild | undefined {
-  return readDb().builds.find((build) => build.id === id);
+export async function getBuildById(id: string): Promise<SavedBuild | undefined> {
+  return (await readDb()).builds.find((build) => build.id === id);
 }
 
 export async function registerUser(input: {

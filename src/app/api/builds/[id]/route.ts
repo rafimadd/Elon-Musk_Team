@@ -9,7 +9,7 @@ export async function GET(
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Please sign in first." }, { status: 401 });
   const { id } = await params;
-  const build = getBuildById(id);
+  const build = await getBuildById(id);
   if (!build || (build.userId !== user.id && user.role !== "admin")) {
     return NextResponse.json({ error: "Build not found." }, { status: 404 });
   }

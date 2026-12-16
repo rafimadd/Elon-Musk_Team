@@ -12,7 +12,7 @@ interface PartInput {
 export async function GET() {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Please sign in first." }, { status: 401 });
-  return NextResponse.json({ builds: listBuildsForUser(user.id) });
+  return NextResponse.json({ builds: await listBuildsForUser(user.id) });
 }
 
 export async function POST(request: Request) {
@@ -31,7 +31,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Build has no components yet." }, { status: 400 });
   }
 
-  const components = getComponents();
+  const components = await getComponents();
   const byId = new Map(components.map((component) => [component.id, component]));
   const selected: SelectedMap = {};
 

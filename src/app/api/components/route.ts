@@ -11,7 +11,7 @@ export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   const category = searchParams.get("category");
   const query = searchParams.get("q")?.toLowerCase() ?? "";
-  let components = getComponents();
+  let components = await getComponents();
 
   if (category) {
     components = components.filter((component) => component.category === category);

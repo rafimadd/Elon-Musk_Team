@@ -29,7 +29,7 @@ export default async function BuildDetailPage({
   const user = await getCurrentUser();
   if (!user) redirect(`/login?next=/builds/${id}`);
 
-  const build = getBuildById(id);
+  const build = await getBuildById(id);
   if (!build || (build.userId !== user.id && user.role !== "admin")) notFound();
 
   const parts = [...build.parts].sort(

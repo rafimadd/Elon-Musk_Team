@@ -26,7 +26,7 @@ export default async function BuildsPage() {
   const user = await getCurrentUser();
   if (!user) redirect("/login?next=/builds");
 
-  const builds = listBuildsForUser(user.id);
+  const builds = await listBuildsForUser(user.id);
   const totalValue = builds.reduce((sum, build) => sum + build.totalPrice, 0);
   const totalParts = builds.reduce((sum, build) => sum + build.parts.length, 0);
 

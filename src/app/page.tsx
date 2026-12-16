@@ -20,8 +20,8 @@ import {
 
 export const dynamic = "force-dynamic";
 
-export default function HomePage() {
-  const components = getComponents();
+export default async function HomePage() {
+  const components = await getComponents();
   const brands = [...new Set(components.map((component) => component.brand))].sort();
 
   const categoryStats = CATEGORY_ORDER.map((category) => {

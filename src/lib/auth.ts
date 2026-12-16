@@ -47,7 +47,7 @@ export async function getCurrentUser(): Promise<PublicUser | null> {
   if (!token) return null;
   const userId = readSessionToken(token);
   if (!userId) return null;
-  const user = findUserById(userId);
+  const user = await findUserById(userId);
   if (!user) return null;
   return toPublic(user);
 }
@@ -58,7 +58,7 @@ export async function getCurrentDbUser(): Promise<DbUser | null> {
   if (!token) return null;
   const userId = readSessionToken(token);
   if (!userId) return null;
-  return findUserById(userId) ?? null;
+  return (await findUserById(userId)) ?? null;
 }
 
 export async function getAdminUser(): Promise<PublicUser | null> {

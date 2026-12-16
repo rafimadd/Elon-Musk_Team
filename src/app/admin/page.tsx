@@ -42,6 +42,6 @@ export default async function AdminPage() {
     );
   }
 
-  const components = getComponents();
+  const components = await getComponents();
   return <AdminClient initialComponents={components} adminName={user.name} />;
 }

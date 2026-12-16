@@ -41,7 +41,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "A maximum of 12 components per request." }, { status: 400 });
   }
 
-  const components = getComponents();
+  const components = await getComponents();
   const byId = new Map(components.map((component) => [component.id, component]));
   const targets = body.ids
     .map((id) => byId.get(id))

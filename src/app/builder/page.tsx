@@ -22,7 +22,7 @@ type SearchParams = Promise<{
 
 export default async function BuilderPage({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
-  const components = getComponents();
+  const components = await getComponents();
   const user = await getCurrentUser();
   const byId = new Map(components.map((component) => [component.id, component]));
 
@@ -32,7 +32,7 @@ export default async function BuilderPage({ searchParams }: { searchParams: Sear
   let savedSignature = "";
 
   if (params.build) {
-    const build = getBuildById(params.build);
+    const build = await getBuildById(params.build);
     if (build && user && (build.userId === user.id || user.role === "admin")) {
       for (const part of build.parts) {
         if (byId.has(part.componentId)) selectedIds[part.category] = part.componentId;
